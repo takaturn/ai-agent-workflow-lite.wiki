@@ -61,8 +61,26 @@ runnerがHerdrの`done`を誤拒否していた。Herdrの`idle`と`done`はど�
 
 ## 警告・未検証・次段階
 
-Codexの2 warningsは未認識のユーザー設定と、`-c`によるembedded mode切替通知だった。ユーザー設定は変更していない。初回RTKコマンドのexit 1と以前のbackground shellのjob-control警告の原因は未調査。追加計測はRTKを使わない指定コマンドで成功した。無警告の実行とは主張しない。
+Codexの2 warningsは未認識のユーザー設定と、`-c`によるembedded mode切替通知だった。ユーザー設定は変更していない。当初未調査だった初回exit 1とbackground shellのjob-control警告については、下記追加調査を参照。無警告の実行とは主張しない。
 
 広範な反復安定性、Herdr本体停止、timeout・権限待ちの強制再現、2 Worker並行、Claude実機は未検証。単独スモークと指定範囲の追加検証は通過したが、AIチーム全体の完了ではない。#5では#4の分離結果と使用commitを揃え、残る警告の影響を確認してから並行実機検証へ進む。
 
 原始ログ、実行状態、機密情報・認証情報はこのページへ掲載していない。PR mergeとIssue closeは別工程。
+
+## 警告の追加調査（2026-10-11）
+
+orchestrateでread-onlyのCodex standard Workerを1体起動して原因分析を委譲し、Rootが追加プローブで検証した。Workerは設定・認証情報を変更せず、Rootもsandboxや認証の制約を回避していない。成果確認後に調査Paneを閉じ、Rootのみのlayoutを確認した。
+
+### 初回複合コマンドのexit 1
+
+初回の当該Workerセッションから対象コマンドだけを確認すると、画面で省略されていた末尾にはREADMEを対象とする`rg`検索があった。RTK 0.51.0の`rtk git status`、`rtk git diff --stat`、`rtk git diff --name-only`は、現在のcleanなworktreeで個別・連結ともexit 0だった。
+
+当時のREADMEをGit objectから取得してstdinで渡すと、元の検索式は誤エスケープとMarkdownの閉じバッククォートを考慮しない形のため不一致・stderrなし・exit 1。`rg -n -C 2 'tests/test-runner[.]sh.*Herdr を模擬した決定論的なテスト'`では同じ内容に一致しexit 0となった。検索の不一致だけで複合コマンドの失敗表示を再現でき、RTK自身の障害として扱う根拠は得られなかった。元の実行には各段階のexit記録がないため、過去の各コマンドのexitを個別に実測できたとは主張しない。
+
+次回は各段階のexitを分けて取得し、`rg`のexit 1（不一致）と実行エラーを区別する。通常の状態照合にはraw Gitを使ってよい。今回、検索だけの不一致に対してプロジェクトコードやRTK設定は変更していない。
+
+### Bashのjob-control警告
+
+`bash --noprofile --norc -ic ':'`を非TTYで起動すると、端末プロセスグループ設定不可・job control無効の同種警告が再現し、exitは0だった。非対話`-c`では警告なし・exit 0。`pty.fork()`による制御PTY付きの同じ対話Bashでも警告なし・exit 0を確認した。初期化ファイルを読まずに再現できたので、原因条件は端末を持たない対話Bashであり、Git・モデルの失敗ではない。
+
+初回に警告を出したプロセスそのものは未同定。非TTYの通常コマンドには非対話シェルを使い、対話操作は実Pane/PTYで行う。警告を黙らせるための設定変更はしていない。2 Worker並行時の影響は#5で確認する必要があり、この比較だけで並行実行の安全性を保証しない。
