@@ -39,3 +39,15 @@ Rootは割当を直列に準備し、Worker ID・Issue・branch・実体の絶�
 実Gitの編集分離とプロセス終了後の継続を検証した。実AI Workerを2体並行起動した結果やHerdr Pane停止の証明ではない（#5の範囲）。実運用の稼働中Worker一覧に対するRoot照合は未実施。時間・tokens・費用比較はunavailableであり、コスト削減は主張しない。
 
 リモートCIはPRのChecksを参照。PR作成・証跡共有だけでIssue #4を完了/close扱いにはしない。
+
+## 追加検証: Rootの重複割当照合
+
+2026-10-11、実Workerを起動せず、一時Gitリポジトリの2 worktreeと確認Shellの出力を使い、READMEの直列照合手順をPythonのassertで実行した。既存割当の各行と候補のWorker ID・Issue・branch・実体パスを比較し、一つでも同値なら次の委譲を拒否する。
+
+- 独立した2件の割当: 重複なし、PASS
+- 同じ割当を再投入: 4項目すべての重複を検出、PASS
+- Worker/Issue/branchは異なるがpathが同一の候補: pathの重複だけを検出、PASS。これは照合用の不正候補であり、確認Shellが正常出力した割当ではない。
+- 別表記のパス: 確認Shellが実体パスへ正規化し、既存割当と一致して拒否、PASS
+- 検証後も両worktreeはclean、実Worker起動なし、PASS
+
+確認Shell単体の自動二重割当拒否を証明したものではない。Rootが全割当を直列に照合する運用手順の検証である。実稼働Worker照合は#4の必須条件とせず、この検証を同一worktree重複割当項目の根拠とする。実AI Workerの並行・Pane停止検証は#5へ残す。
