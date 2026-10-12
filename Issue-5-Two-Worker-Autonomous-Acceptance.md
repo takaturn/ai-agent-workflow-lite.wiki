@@ -50,6 +50,10 @@ Rootでtest-pair.sh、test-runner.sh、test-worktree.sh、Bash構文、git diff 
 
 ## 片付け・残件
 
+### PR作成後の更新
+
+ユーザー承認後に本体をcommit/pushし、[PR #9](https://github.com/takaturn/ai-agent-workflow-lite/pull/9)を作成（head `1d3f2cfc4fc97e4f21cd5a0b0eaa737fbf1378d5`、base main）。当該headのpush/pull_requestのshell CIはともにSUCCESS。Issue #5は24項目を証跡に基づきチェックし、起動・完了・エラー順序の制御した全順序パターンは未検証のため1項目を未チェックに維持。親Issue #2のフェーズ2など該当項目も更新したが、#5全体と比較評価は未チェック。両Issue/PRはOPEN、merge/closeなし。以下の「未commit」記述は初回公開時点の履歴であり、現在の公開状況はこの更新が正規情報。
+
 成果受入・レビュー後、作成した各Paneのidentity/cwd/doneを再確認して閉じ、layoutでRoot `w3G:p1`のみを確認。他workspaceのPaneは操作していない。fixture worktreeは証跡としてGit管理外に保持。
 
 本体変更は未commit・未push・PRなし。Wikiの公開はこの記録だけを別リポジトリへcommit/pushする。Issue #5/#2はcloseしない。リモートCI・本体の公開/mergeは未実施。一般的な反復安定性、新規Root盲検、Claude、実行中追加指示、背景プロセス全停止、tokens/料金/逐次並行比較は未検証またはunavailable。比較評価はIssue #6の範囲。
