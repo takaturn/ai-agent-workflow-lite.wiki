@@ -10,6 +10,30 @@
 
 ## 実装
 
+### 最新更新：順序識別・run状態・受入／片付け（2026-10-12）
+
+PR #9へ本体commit `04a625ab013c7f38b512976707729b9970c639c6` をpush済み。以下が現状で、後段の初回公開時点の未commit／未チェック記述は履歴として残す。今回の承認範囲はpush・Issue/PR本文更新・Wiki公開。最新headのCI確認とGitHub再レビューは別工程で、今回は未実施。merge・Issue closeなし。
+
+- 順序識別: `tests/test-pair-order.py` が起動先行A/B × 完了先行A/B × 失敗none/A/B/bothの16ケースを制御。結果・stderr・終了コード・peer完了の対応がPASS。起動直後の片側失敗とBの事前検査失敗も確認。隔離fixtureで帰属ラベルを交換するとFAILすることを確認。これは模擬runnerの制御ロジック検証であり、実AIで全16順序を再現した証拠ではない。既存の別worktree・別Pane同時稼働E2Eと合わせて、Issue #5の指定された結果識別項目を確認済みへ更新する。
+- 出力障害: 初回の整形出力だけ失敗して後続が成功するケース、最終status表示の失敗でも両PIDを待つケースを修正前FAIL→修正後PASSで確認。両PIPESTATUSを即時保存し、出力障害時も入力をdrainする。assignment表示は両起動の前。元runner失敗と出力失敗を区別する。
+- PRのP2: agent名を起動前出力とsummaryへ保存。成功・起動失敗・prompt失敗の整合をテスト。HerdrがPane IDをagent targetに受け付けることはRootのget/readで確認し、「名前なしでは操作不能」という前提と診断改善を区別した。返信・resolveはcommit `128c63e` で完了済み。
+- 開始情報: run_id、親Pane、agent名、cwd、summaryパスをPane作成前に公開し、子IDを起動前にcheckpoint。task_sha256は一度読み込んだ送信対象テキスト（Shell末尾改行正規化後）のhashで、後から変更されたファイルを再読しない。タスク本文・生ログは保存しない。
+- 状態分離: phaseはinitialized / pane_created / agent_ready / prompt_wait / result_collected、runner statusはrunning / returned / failed。prompt_waitは呼出し中の記録で、送信成功の証拠ではない。各checkpointを一時ファイルから置換し、書込失敗は後続処理へ進まず停止する。結果回収後もroot_acceptance=pending、cleanup=retained。
+- `finish-agent.sh`: Rootが成果とfocused checksを独立確認後、短い検証メモと当該summaryを渡す。親・子・agent名・cwd・idle/doneを照合し、受入とclose_attempted=trueを先に記録、当該子だけclose、親layout読戻し後にclosedを記録する。helperはRootの受入申告を記録するもので、成果の正しさを自動判定しない。失敗・別本人・未完了・別Root・受入書込失敗はcloseせず保持。
+- 回復: close後の記録失敗でも、同じ受入Rootと元メモを維持し、明示再実行で親有／子無を確認できればclose再送なしでclosedへ収束。close試行後に子がまだ見える場合は再送せず手動確認で停止。既にclosedの場合はlayout一致時だけno-op。worktree削除・auto-retry・mergeなし。
+
+#### レビューと実行証跡
+
+Root実装と固定SHAのReader設計調査を並行実施。独立した敵対的静的レビューのP2（task hashの二重読取、close後記録失敗の回復、曖昧なcloseの再送）を反映し、それぞれ失敗fixtureで修正前FAIL→修正後PASS。最終静的再レビューはpassed:true、findings:[]。Reviewerは動的fixtureを実行していない。最終Reviewerの初回passed:falseは、追加の二系統レビューを誤って必須条件にしたためと説明され、リポジトリの単一Reviewer枠・再帰委譲禁止に合わせた判定を読み戻した。コード欠陥がないという文面だけで初回falseを成功扱いしていない。
+
+Rootで `bash tests/test-runner.sh`、`python3 tests/test-finish-agent.py`、`bash tests/test-pair.sh`、`python3 tests/test-pair-order.py`、`bash tests/test-worktree.sh`、Bash構文、diffチェックがPASS。checkpoint各段階の書込失敗、本人・cwd・親・状態不一致、受入記録失敗、close失敗・応答消失・layout反映遅延・close後記録失敗と再実行を模擬Herdrで検証。
+
+実機ではReviewer稼働中のprompt_wait/running/pending/retainedを読戻し、結果回収後のreturned/pending/retainedと分離を確認。Rootがレビュー報告を受け入れ、helperでaccepted/closedへ遷移。最終run `run.iDEXNopi` はclose_attempted:trueとaccepted_by:`w3G:p1`を確認し、再実行はno-op。親layoutはRootのみ。これはReviewer報告の受入スモークであり、任意のWriter成果の正しさや全障害を実機再現した証明ではない。
+
+#### 残る境界
+
+単一Root・信頼できる当該summary・処理中のPane再割当なしが前提。原子的ファイル置換は強制電源断時の永続性や複数Rootのglobal lockを保証しない。実AIでの全順序・障害再現、反復安定性、Claude、実行中追加指示、背景プロセス全停止、tokens/費用比較は未検証またはunavailable。Issue #6の比較評価は未完了のまま。Issue #5のチェック完了はmerge／closeやこれらの保証を意味しない。
+
 - AGENTS.mdの自動トリガーとorchestrate Skillのルーティングを整合。
 - 最大2 Writer、別branch/worktree/Pane、1 worktreeに1 Writer。
 - Rootが全稼働割当を直列照合。run-pair.shは2割当を起動前に検査し既存run-agent.shを再利用。
