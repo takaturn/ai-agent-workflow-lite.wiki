@@ -66,7 +66,22 @@ fixture/机上照合を実 PR や Claude/Copilot の実機受入と読み替え�
 ### 追加観測（元の完了条件を増やさない）
 
 - [ ] Claude Code / GitHub Copilot での実際の呼び出し・判断・保存。Claude は 2.1.302 の存在と symlink 解決のみ確認、Copilot CLI はこの環境で見つからない。実行を成功扱いしない。Root-only の適用境界や既存の Claude Reader/Reviewer gate を迂回して検証しない。
-- [ ] GitHub 上の実レビュー指摘を起点とする運用。PR #12 のレビュー・未解決スレッドは確認時点でゼロ。指摘到着を永久のマージ条件にせず、既存の Issue ブランチ上の実指摘処理と区別する。
+- [x] GitHub 上の実レビュー指摘を起点とする運用。PR #12 の Codex P2 指摘を Root が FIX と判定し、追補 PR #13 で修正・検証・同一 head の GitHub Codex completed/指摘なしを確認後に main へ取り込み、元スレッドへの返信・resolve を読み戻した。詳細は下記。
 - [ ] 新規 Root の盲検評価・モデル間一致・反復安定性。これは元の Issue にない追加研究であり、受入条件へ後付けしない。
 
 監査の結論は、全3 CLI の成功、盲検/一致率研究、外部からの新しい PR 指摘の到着は元の Issue のマージ前提ではない、という要件文からの推論である。これらの未検証をチェック済みにする結論ではない。Root の以前の残タスク報告は「必須受入」「方式別の未検証」「追加研究」を混在させていたため訂正した。実装コードは変更せず、元の条件に対する検証不足と状態記録だけを補完した。
+
+## マージ後に到着した GitHub Codex P2 への追補対応
+
+PR #12 の Draft 解除は GitHub Codex 自動レビューを起動した。Root はレビュー開始（13:24:41 UTC）から約4秒後に PR をマージし、レビュー完了（13:27:56 UTC）を待たなかった。この実行判断は誤りであり、CI 成功を Codex 完了と取り違えた。指摘未到着を、設定されたレビューが不要である根拠にしてはならなかった。
+
+到着した [P2 指摘](https://github.com/takaturn/ai-agent-workflow-lite/pull/12#discussion_r4307200594) は、内容ハッシュのみでは dirty tree の削除・mode-only 変更を識別できないというもの。Root は導入 Skill を使って FIX と判定し、旧方式の衝突を一時 Git fixture で再現した。[追補 PR #13](https://github.com/takaturn/ai-agent-workflow-lite/pull/13) の correction commit `9d745657f8cf4ae1f509a258edb20f9bb0b6a9b1` で canonical Skill の1段落を修正した。
+
+- mode-only、staged/unstaged 削除、未追跡 mode/改行入りパス、symlink target、rename 先を含む5ケースの Git 機構確認が PASS。Skill 形式と差分チェックも PASS。新しい capture helper は配布していない。
+- 独立した対象限定の静的敵対的レビューで追加指摘なし。Root の実行証拠とは区別した。
+- PR #13 の GitHub Codex `code_review` の `commit_sha` が同じ correction commit、`status=completed`、`has_any_findings=false`、`has_unresolved_findings=false` と確認した。CI 2件成功・未解決スレッドゼロも確認し、その後にマージした。
+- main の merge commit `5cc9bbd03a41dc25482d26a3d3260ac9539539fc` が存在し、canonical Skill SHA-256 `87e511c351d84ec6f2a756d76c635a5d9a018f4de7e09e77c5ffdcffb4b9297b` が修正後と一致した。
+- [元の指摘への返信](https://github.com/takaturn/ai-agent-workflow-lite/pull/12#discussion_r4307368890) を投稿し、本文と返信先を読み戻した。その1スレッドだけを resolve し、GraphQL で確認した。
+- 外部 Codex の初回レビューとその修正後レビューを同じバッチとして扱い、修正パスは1/2。追加指摘でカウンタをリセットしていない。pending と done の判断記録を CLI 非依存の通常ログへ追記・読戻しした。ログ本体は公開していない。
+
+これにより GitHub PR 上の実指摘対応は未検証から確認済みへ更新する。Claude/Copilot 実行や追加研究が検証済みになったという意味ではない。
