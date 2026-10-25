@@ -1,0 +1,13 @@
+# Issue #15: Root終了ゲートの設計判断と検証範囲
+
+Rootの終了前に、明示した必要作業、既存の子run summary、起動ゲートの停止状態を照合する薄いcheckerを追加した。自然言語の「完了」は証拠に使わない。必要なWiki/Issue/PR更新はタスクごとに登録し、投稿とread-backを別項目にする。
+
+子runはtask ID、親pane、worktree、run ID、予約IDを照合し、宣言したworktreeのrunner保存先から未登録summaryも検出する。予約前の失敗、返却済み未受入、cleanup未確認を通常完了にしない。ユーザー停止とタスク全体の予算停止を優先し、子の起動枠上限はRootの独立した実行可能作業と分ける。
+
+Codex Stop接続は任意の例として同梱し、有効化しない。継続回数と期限はGit管理外のprivate stateに保存する。非managed hookには定義ごとのtrustが必要であり、今回のfixture検証はhookの有効・trusted状態や実機での継続成功を証明しない。
+
+モデルなしfixtureは終了checker21件と起動ゲート9件が成功し、runner/pair/finish/worktreeの関連fixtureも成功した。独立Reviewerは予約前失敗の見落とし、明示停止の判定順序、異常入力後の停止状態などを指摘し、Rootが修正・検証した。公開記録の真実性と必要作業一覧の完全性はRootの申告に依存し、checkerだけで外部サービスを検証しない。
+
+今回の作業中、Rootが未完了の公開準備を残したまま最終応答した。これは目的に対する実運用上の失敗として記録する。後から実run summaryと必要作業を登録してcheckerを実行すると、実行可能作業が残る間は `incomplete`、外部書込みの承認待ちだけになった後は `stopped / blocked_work` を返した。入力は事後作成であり、実際のStop hookがRootの終了を止めた証拠ではない。
+
+このページにはruntime state、内部path、認証情報、agent transcriptを掲載しない。PRとIssueの正式リンク・CI・外部記録のread-backは公開後に別途確認する。
