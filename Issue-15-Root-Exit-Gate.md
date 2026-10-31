@@ -23,3 +23,7 @@ Codex Stop接続は任意の例として同梱し、有効化しない。継続�
 `3ade7cc` と `8c47b1b` でsession worktreeの照合、旧hook呼出しとの互換性を修正した。人手commit・再承認後、Rootのtool実行と承認検査が復旧した。policy guard24件・native hook14件の成功を人の端末で確認。候補の独立レビューと、配布用commandの停止Git拒否・通常7ケースの試験を実施した。新定義の実効trustとRoot Stop hookの実機受入は別であり、未確認のままとする。
 
 委譲前の実行経路確認と、終了前の残作業確認をorchestrateに追加した。ルールの追加を将来の遵守の証明とは扱わない。保護対象commitを人手に限定する現行運用の見直しは未実装で、次の設計課題として残す。
+
+## AIローカル更新への移行完了
+
+`293da3d` を人手commit・再承認し、保護対象のAIローカルcommitを許可する運用へ移行した。公開と実効guard更新は人の正確なcommit承認まで停止する。guard25件・公開ラッパー13件・native hook14件成功。独立レビューと実旧guardからの移行fixtureを実施した。公開receiptは承認stateとsnapshotも固定する。以前の運用見直し未実装という記述は履歴であり、現在は導入済み。Root Stop hookの実機受入とは別の成果である。
