@@ -11,3 +11,15 @@ Codex Stop接続は任意の例として同梱し、有効化しない。継続�
 今回の作業中、Rootが未完了の公開準備を残したまま最終応答した。これは目的に対する実運用上の失敗として記録する。後から実run summaryと必要作業を登録してcheckerを実行すると、実行可能作業が残る間は `incomplete`、外部書込みの承認待ちだけになった後は `stopped / blocked_work` を返した。入力は事後作成であり、実際のStop hookがRootの終了を止めた証拠ではない。
 
 このページにはruntime state、内部path、認証情報、agent transcriptを掲載しない。PRとIssueの正式リンク・CI・外部記録のread-backは公開後に別途確認する。
+
+## 公開後の確認
+
+[PR #21](https://github.com/takaturn/ai-agent-workflow-lite/pull/21) のHEAD `d810b52` でCI 2件成功。移動前のshellパスを参照していたCIを修正し、各shellファイルを個別に構文検査する。checker fixture 21件も再実行して成功した。Issue #15の受入チェックリストと未実施範囲を更新・読み戻し済み。以前のpush/PR作成待ちは解消した。
+
+独立レビュー後、policy guardは送信先の選択baseに含まれないfeature側commitを検査する設計とした。base選択は人の運用判断であり、意図的なhook迂回を防ぐ隔離ではない。実効Stop hookの有効化・trust・実機継続は未検証。実機AI試験と有効化は別途合意する範囲で、実装とfixtureの受入から実機成功を推定しない。PRはDraft、マージ・Issue閉鎖は未実施。
+
+## hook互換性の復旧
+
+`3ade7cc` と `8c47b1b` でsession worktreeの照合、旧hook呼出しとの互換性を修正した。人手commit・再承認後、Rootのtool実行と承認検査が復旧した。policy guard24件・native hook14件の成功を人の端末で確認。候補の独立レビューと、配布用commandの停止Git拒否・通常7ケースの試験を実施した。新定義の実効trustとRoot Stop hookの実機受入は別であり、未確認のままとする。
+
+委譲前の実行経路確認と、終了前の残作業確認をorchestrateに追加した。ルールの追加を将来の遵守の証明とは扱わない。保護対象commitを人手に限定する現行運用の見直しは未実装で、次の設計課題として残す。
