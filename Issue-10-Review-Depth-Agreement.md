@@ -1,0 +1,48 @@
+# Issue #10: review-depth-router 採点一致の記録
+
+`review-depth-router` Skill の採点が、評価者によってどの程度一致するかを記録する。Issue #10 の目標例（実変更20件・複数の評価者またはモデル・最終レビュー方式の一致率90%以上・既知の強制条件の見逃し0件）は、**まだ検証していない**。以後、この Skill を使った Issue ごとに下の表へ追記し、件数を増やしていく。
+
+## 追記ルール
+
+- 対象は、Reviewer をもともと起動する Issue（FULL、または既存ルールで独立レビューが必須のもの）に限る。その Reviewer に採点も頼み、採点のためだけの起動はしない。
+- Root の採点は、Reviewer を起動する前に固定して記録する。Reviewer には Root の採点を見せない。
+- 採点は rubric の版を明記する。版が違う結果どうしは混ぜて集計しない。
+- 食い違いは、条文の曖昧さによるものか、評価者の見落としによるものかを分けて書く。条文を直したときは版を上げる。
+- 生のセッション、プロンプト、秘密情報、判断ログ本体は載せない。
+
+## 記録
+
+点数の並びは impact / scope / uncertainty / verification / recovery。「ゲート」欄には yes または unknown のものだけを書く。
+
+| 記録日 | 対象 | rubric | 評価者 | 点数 | ゲート | 判定 | 食い違いの主因 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-01 | PR #14 | v1.2 | Root (Opus 5.5) | 1/2/0/2/0 | MANDATED_REVIEW | FULL | uncertainty：規則文の扱いが曖昧（v1.3で条文追加） |
+| | | | Reviewer (Sonnet 5.5) | 1/2/1/2/0 | MANDATED_REVIEW | FULL | |
+| 2026-11-01 | PR #13 | v1.2 | Root | 1/2/0/2/0 | MANDATED_REVIEW | FULL | scope（2と1）、uncertainty（規則文） |
+| | | | Reviewer | 1/1/1/2/0 | MANDATED_REVIEW | FULL | |
+| 2026-11-01 | PR #8 | v1.2 | Root | 1/1/1/0/0 | MANDATED_REVIEW | FULL | Root が EXECUTION・AUTONOMOUS_EFFECT を見落とした。verification はモックの範囲をどう見るかで割れた |
+| | | | Reviewer | 1/2/2/1/1 | EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
+| 2026-11-01 | PR #12 | v1.2 | Root | 1/2/0/2/0 | MANDATED_REVIEW | FULL | Root が SECRETS（新しい永続ログ）・AUTONOMOUS_EFFECT・EXECUTION を見落とした |
+| | | | Reviewer | 2/2/2/2/1 | EXECUTION, SECRETS, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
+| 2026-11-01 | PR #26 | v1.2 | Root | 2/2/1/1/1 | EXECUTION, MANDATED_REVIEW | FULL | Root が SECRETS・SECURITY_GATE（既知履歴を検査から外す変更）を見落とした |
+| | | | Reviewer | 2/2/2/1/2 | EXECUTION, SECRETS, SECURITY_GATE, MANDATED_REVIEW（AUTONOMOUS_EFFECT=unknown） | FULL | |
+
+## 集計
+
+| rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
+| --- | --- | --- | --- | --- | --- | --- |
+| v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
+
+## 2026-11-01 初回（小実験）の条件と限界
+
+- 対象：[PR #31](https://github.com/takaturn/ai-agent-workflow-lite/pull/31) の作業中に、過去のマージ済み PR 5件を採点した。当初は #28・#29 を予定していたが、タスク文の上限（24KB）を超えたため #12・#26 に差し替えた。差し替え分の Root の採点も、Reviewer を起動する前に固定した。
+- 評価者：Root（Claude Opus 5.5）と、読み取り専用の Reviewer（claude-sonnet-5-5、Claude Code 2.1.314、静的な読解のみ）。Reviewer は diff の変更行と rubric だけを根拠にした。テスト結果は見ていない。
+- 5件ともエージェントのルール変更で、`MANDATED_REVIEW` が確実に yes になる。このため判定の一致は情報が少なく、NORMAL や FOCUSED になる変更の一致はまだ測れていない。
+- ゲートの食い違いは、すべて Root が甘く採点した側だった。条文の曖昧さではなく評価者の見落としと判断し、rubric は変えなかった。規則文の uncertainty が割れた点だけは条文の問題とみなし、v1.3 で一文を追加した。
+- 運用コスト（トークン数・待ち時間）は計測していない。この作業での Reviewer 起動は2回で、うち採点は再レビューと同じ1回の起動にまとめた。
+
+## 次に確認すること
+
+- NORMAL や FOCUSED になる変更（コードの不具合修正、テストだけの変更など）を含めて件数を増やす。
+- v1.3 で規則文の uncertainty が一致するかを確かめる。
+- Root が見落としやすいゲート（SECRETS、SECURITY_GATE、AUTONOMOUS_EFFECT）について、採点の手順を補う必要があるかを判断する。
