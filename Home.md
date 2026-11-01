@@ -4,3 +4,4 @@ Welcome to the ai-agent-workflow-lite wiki!
 - [[Issue #3: Herdr単独Worker実機E2E|Issue-3-Herdr-Single-Worker-E2E]]
 - [[Issue #5: 2 Worker並行実行・自律判断の受入検証|Issue-5-Two-Worker-Autonomous-Acceptance]]
 - [[Issue #10: review-depth-router 採点一致の記録|Issue-10-Review-Depth-Agreement]]
+- [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]]
