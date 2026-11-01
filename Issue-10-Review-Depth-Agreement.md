@@ -26,6 +26,8 @@
 | | | | Reviewer | 2/2/2/2/1 | EXECUTION, SECRETS, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 | 2026-11-01 | PR #26 | v1.2 | Root | 2/2/1/1/1 | EXECUTION, MANDATED_REVIEW | FULL | Root が SECRETS・SECURITY_GATE（既知履歴を検査から外す変更）を見落とした |
 | | | | Reviewer | 2/2/2/1/2 | EXECUTION, SECRETS, SECURITY_GATE, MANDATED_REVIEW（AUTONOMOUS_EFFECT=unknown） | FULL | |
+| 2026-11-01 | Issue #17（PR作成前の 6e06ef8..85d44f8） | v1.3 | Root | 未採点 | — | — | Root が起動前に採点を固定しなかった（手順の漏れ）。後付けの採点は独立でないため記録しない。集計対象外 |
+| | | | Reviewer (Codex gpt-6-sol) | 1/0/1/2/0 | SECRETS, EXECUTION, MANDATED_REVIEW | FULL | |
 
 ## 集計
 
