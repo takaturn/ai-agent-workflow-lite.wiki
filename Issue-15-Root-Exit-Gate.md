@@ -72,3 +72,24 @@ PR #21はmainの上に1つのcommitとしてまとめ直しました。#22のpol
 - hookは今、PRのworktreeを指しています。マージ後に本体checkoutへ切り替えます
 
 マージとIssueのcloseは保留しています。
+
+## 追記：停止優先・継続上限・分離の実機確認と、失敗runの解決（2026-11-01、PR #21 `04c5378`）
+
+Codex 0.166.0（gpt-6-luna）をRootとして、制御入力で確認しました。hookのscriptは `882b0e3` から変わっていません。
+
+- [x] **継続上限：** readyの作業を実行しないよう指示しました。Stopは10回継続させた後、`continuation_count_limit` で停止しました。
+- [x] **停止優先：** `explicit_stop` を宣言すると、readyの作業が残っていても継続させずに停止しました。
+- [x] **他Rootとの分離：** 別のRoot（Claude Code）が起動した子runを受入前のまま残しました。Codex Rootは影響されずに完了で終了し、その子runは起動したRoot側で `verify_and_accept` として挙がりました。
+
+これで、補足の受入4項目すべてを実機で確認しました。
+
+### 失敗runの解決
+- **追加した理由：** 試験中に、失敗したrunの解決を記録する手段がないことが分かりました。このままでは、子runが1件失敗するだけでRootの終了判定が `blocked_work` のまま残り、ユーザーの対処が必要になります。
+- **追加したもの：** `finish-agent.sh --failed <summary> '<診断>'` を追加しました。残っている子paneは本人確認のうえ閉じ、layoutから消えたことを確かめてから、Rootの診断を `failure_resolution` に記録します。
+- **確認：** fixtureのテストと、モデルを使わずに作った実際の `prelaunch_error` のrunで確認しました。
+
+### その他
+- 子run（Codex light）の回答は2回とも誤りでした。受入の記録で不合格としています。今回の確認対象はlifecycleです。
+- Claude Codeでは、resumeした後もsession IDが保たれることを確認しました。Codexのresumeとforkは未確認です。
+
+マージとIssueのcloseは保留しています。
