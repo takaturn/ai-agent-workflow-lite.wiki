@@ -28,12 +28,15 @@
 | | | | Reviewer | 2/2/2/1/2 | EXECUTION, SECRETS, SECURITY_GATE, MANDATED_REVIEW（AUTONOMOUS_EFFECT=unknown） | FULL | |
 | 2026-11-01 | Issue #17（PR作成前の 6e06ef8..85d44f8） | v1.3 | Root | 未採点 | — | — | Root が起動前に採点を固定しなかった（手順の漏れ）。後付けの採点は独立でないため記録しない。集計対象外 |
 | | | | Reviewer (Codex gpt-6-sol) | 1/0/1/2/0 | SECRETS, EXECUTION, MANDATED_REVIEW | FULL | |
+| 2026-11-02 | Issue #30（PR作成前。Root は 6e06ef8..f9a2e8a、Reviewer は版チェック撤去を加えた 6e06ef8..ca69016） | v1.3 | Root (Opus 5.5) | 2/2/1/1/1 | EXECUTION, SECURITY_GATE, MANDATED_REVIEW | FULL | 対象範囲が途中で広がった。impact・scope は Root が厳しく、AUTONOMOUS_EFFECT は Root が見落とした（hook が全ツールを拒否する経路） |
+| | | | Reviewer (Sonnet 5.5) | 1/1/1/1/1 | EXECUTION, SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 
 ## 集計
 
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
+| v1.3 | 1 | 1/1 | 1/1 | 0件 | 6/7 | 3/5 |
 
 ## 2026-11-01 初回（小実験）の条件と限界
 
@@ -42,6 +45,11 @@
 - 5件ともエージェントのルール変更で、`MANDATED_REVIEW` が確実に yes になる。このため判定の一致は情報が少なく、NORMAL や FOCUSED になる変更の一致はまだ測れていない。
 - ゲートの食い違いは、すべて Root が甘く採点した側だった。条文の曖昧さではなく評価者の見落としと判断し、rubric は変えなかった。規則文の uncertainty が割れた点だけは条文の問題とみなし、v1.3 で一文を追加した。
 - 運用コスト（トークン数・待ち時間）は計測していない。この作業での Reviewer 起動は2回で、うち採点は再レビューと同じ1回の起動にまとめた。
+
+## 2026-11-02 Issue #30 の補足
+
+- Root の採点後に範囲（Claude CLI の版チェック撤去）が加わり、Reviewer はそれを含む差分を採点した。同一対象ではないため、次元単位の一致は参考値とする。
+- 修正後の再レビュー（ca69016..ba76e89）では、Reviewer が rubric と異なるゲート名で採点したため記録しない。
 
 ## 次に確認すること
 
