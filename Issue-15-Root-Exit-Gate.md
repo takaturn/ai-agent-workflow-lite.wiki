@@ -34,3 +34,41 @@ Codex Stop接続は任意の例として同梱し、有効化しない。継続�
 
 これは制御したfixture stateによるCLI接続試験です。自然な業務での作業一覧の完全性、実際のprovider予算枯渇やCtrl-C、本番Rootへの有効化は未確認です。以前の「実機未実施」はこの専用環境の範囲で解消しました。本番へ自動導入されるものではありません。マージ・Issue閉鎖は保留中です。
 
+
+## 再設計と通常利用への接続結果（2026-11-01、PR #21 `2f20866`）
+
+### 方針の変更
+以前の方式（Rootが手動でsessionを登録する）は、Rootがルールを守ることが前提になっていました。登録漏れがあると検査されないため、元の問題が登録のところで再発します。そこで次の方式に変更しました。
+
+- 各CLIのユーザー設定に、SessionStart/Stopのhookを1回だけ登録します。Herdr上でこのrepositoryにいて、子paneではないsessionを、自動でRootと判定します。
+- Rootが書くのは作業一覧 `work.json` だけです。子runは、自分のpaneから起動したsummaryを自動で照合します。
+- 作業一覧のないsessionは、1回だけblockして宣言を求めます。未宣言のまま完了扱いにはしません。
+- 継続はユーザーのturnごとに最大10回・3600秒です。明示停止・予算停止・権限待ちのときは終了させます。
+- 想定するのは「作業を忘れて終了するAI」です。改ざん対策は対象外とし、docsに明記しました。
+
+PR #21はmainの上に1つのcommitとしてまとめ直しました。#22のpolicy guardとは次のように統合しています。
+
+- 保護対象の必須リストに、`.claude/settings.json` と `.agents/skills` を加えた。
+- 新しいbranchのpush時に検査する範囲は、送信先のbaseを照合する方式で判定する。
+
+### 補足の受入項目に対する状況
+- [x] **Root CLIと起動方法、設定の読込み・trust**
+  - 対象はCodex 0.166.0とClaude Code 2.1.316で、どちらもHerdrのpaneから起動します。
+  - hookはユーザー設定に置き、Codexは `/hooks` でtrustしました。Codexでは `writable_roots` への追加も必要で、手順をdocsに記載しています。
+- [x] **登録を通常の作業開始に組み込む**
+  - 手動での登録は不要になりました。案内はSessionStartで行います。
+  - 未宣言は1回blockし、その後は `work_not_declared` で停止します。完了とは区別しています。
+- [x] **revisionを固定した実機確認**（`882b0e3`、詳細は `docs/root-exit-gate.md`）
+  - Claude Code Root：未宣言のときのblock、作業が残っているときの継続、子runの `collect_result` と `verify_and_accept`、受入・cleanup後に完了、CI待ちの間は終了させない、権限待ちだけなら停止。
+  - Codex Root：SessionStartを受けて宣言、完了で終了。制御入力で作業を残させたときは、3回継続させてから完了で終了。
+  - 実際の作業状態から取得したもの：summary、ledger、pane。制御入力で試したもの：Codexの「作業を残して終了」の指示。
+- [ ] **停止優先・継続上限・他Rootとの分離**
+  - fixtureでは確認済みです。実機では、明示停止・上限到達・他Rootとの同時実行をまだ試していません。
+
+### 未確認・制約
+- resumeやfork後のsession IDの扱い
+- 作業一覧の完全性は、Rootの申告に依存します
+- 子Claudeの起動は、#24の版チェック（`2.1.314` のみ許可）により `2.1.316` では拒否されます（このIssueの対象外）
+- hookは今、PRのworktreeを指しています。マージ後に本体checkoutへ切り替えます
+
+マージとIssueのcloseは保留しています。
