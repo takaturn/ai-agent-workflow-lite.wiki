@@ -30,13 +30,15 @@
 | | | | Reviewer (Codex gpt-6-sol) | 1/0/1/2/0 | SECRETS, EXECUTION, MANDATED_REVIEW | FULL | |
 | 2026-11-02 | Issue #30（PR作成前。Root は 6e06ef8..f9a2e8a、Reviewer は版チェック撤去を加えた 6e06ef8..ca69016） | v1.3 | Root (Opus 5.5) | 2/2/1/1/1 | EXECUTION, SECURITY_GATE, MANDATED_REVIEW | FULL | 対象範囲が途中で広がった。impact・scope は Root が厳しく、AUTONOMOUS_EFFECT は Root が見落とした（hook が全ツールを拒否する経路） |
 | | | | Reviewer (Sonnet 5.5) | 1/1/1/1/1 | EXECUTION, SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
+| 2026-11-03 | PR #39（Issue #36、PR作成前の 10f6810..6d18877） | v1.3 | Root (Opus 5.5) | 2/2/1/1/1 | SECRETS, MANDATED_REVIEW（SECURITY_GATE=unknown） | FULL | uncertainty：Root は承認stateとhook・guardの間の手順順序を軽く見た。SECURITY_GATE は Root が unknown、Reviewer が旧hookのfail-open経路を見つけて yes |
+| | | | Reviewer (Sonnet 5.5) | 2/2/2/1/1 | SECRETS, SECURITY_GATE, MANDATED_REVIEW | FULL | |
 
 ## 集計
 
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
-| v1.3 | 1 | 1/1 | 1/1 | 0件 | 6/7 | 3/5 |
+| v1.3 | 2 | 2/2 | 2/2 | 0件 | 12/14 | 7/10 |
 
 ## 2026-11-01 初回（小実験）の条件と限界
 
@@ -50,6 +52,11 @@
 
 - Root の採点後に範囲（Claude CLI の版チェック撤去）が加わり、Reviewer はそれを含む差分を採点した。同一対象ではないため、次元単位の一致は参考値とする。
 - 修正後の再レビュー（ca69016..ba76e89）では、Reviewer が rubric と異なるゲート名で採点したため記録しない。
+
+## 2026-11-03 Issue #36 の補足
+
+- Root は当初レビュー深度を採点せずに実装を終え、ユーザーの指摘を受けてから採点した。採点は Reviewer の起動前に固定しており、Reviewer には見せていない。
+- Reviewer は Bash が使えず、Root が保存した差分と旧版ファイルを読んで採点した（静的な読解のみ）。Reviewer が示した対象範囲は f14dda8..6d18877 で、#37 の変更を一部含む。
 
 ## 次に確認すること
 
