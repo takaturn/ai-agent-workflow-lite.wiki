@@ -32,13 +32,15 @@
 | | | | Reviewer (Sonnet 5.5) | 1/1/1/1/1 | EXECUTION, SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 | 2026-11-03 | PR #39（Issue #36、PR作成前の 10f6810..6d18877） | v1.3 | Root (Opus 5.5) | 2/2/1/1/1 | SECRETS, MANDATED_REVIEW（SECURITY_GATE=unknown） | FULL | uncertainty：Root は承認stateとhook・guardの間の手順順序を軽く見た。SECURITY_GATE は Root が unknown、Reviewer が旧hookのfail-open経路を見つけて yes |
 | | | | Reviewer (Sonnet 5.5) | 2/2/2/1/1 | SECRETS, SECURITY_GATE, MANDATED_REVIEW | FULL | |
+| 2026-11-05 | Issue #32（PR作成前の 58d5069..61a3d13） | v1.3 | Root (Opus 5.5) | 1/2/2/1/0 | EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | 次元はすべて一致。AUTH は Reviewer だけが yes（低い確信度。permission mode による拒否を権限の判定とみなした） |
+| | | | Reviewer (Sonnet 5.5) | 1/2/2/1/0 | EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW, AUTH | FULL | |
 
 ## 集計
 
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
-| v1.3 | 2 | 2/2 | 2/2 | 0件 | 12/14 | 7/10 |
+| v1.3 | 3 | 3/3 | 3/3 | 0件 | 18/21 | 12/15 |
 
 ## 2026-11-01 初回（小実験）の条件と限界
 
@@ -57,6 +59,11 @@
 
 - Root は当初レビュー深度を採点せずに実装を終え、ユーザーの指摘を受けてから採点した。採点は Reviewer の起動前に固定しており、Reviewer には見せていない。
 - Reviewer は Bash が使えず、Root が保存した差分と旧版ファイルを読んで採点した（静的な読解のみ）。Reviewer が示した対象範囲は f14dda8..6d18877 で、#37 の変更を一部含む。
+
+## 2026-11-05 Issue #32 の補足
+
+- 設計段階でも Reviewer を2回起動したが、対象が差分ではなく Issue 本文の案だったため、集計に入れない。
+- Root の採点は Reviewer の起動前に固定し、Reviewer には見せていない。Reviewer はコマンドを実行せず、ファイルの読解だけで採点した。
 
 ## 次に確認すること
 
