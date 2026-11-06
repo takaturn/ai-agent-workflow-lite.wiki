@@ -65,6 +65,20 @@ Claude Code 2.1.318、Codex CLI 0.166.0、Herdr 上で `run-agent.sh` から起�
 - トークン数は、Herdr がどの run でも値を返さず（`null`）、取得できなかった。所要時間は Pane 作成から結果回収までで、モデルの処理時間だけではない。
 - Reviewer は、条件で決めた以外の指摘もした。R1 は TOCTOU（major）と minor 4件。R2 は symlink の競合（major）。どれも正当な指摘で、誤検出には数えない。
 
+### 可用性の確認（仕様5）
+
+- Codex CLI 0.166.0 の `codex debug models`（推論なし、2026-11-07 時点）で、使うモデルと対応する effort を確認した。
+
+| モデル | 対応する effort |
+|---|---|
+| `gpt-6.1-sol` | low、medium、high、xhigh、max、ultra |
+| `gpt-6.1-terra` | low、medium、high、xhigh、max、ultra |
+| `gpt-6-luna` | low、medium、high、xhigh、max |
+
+- `ultra` は自動でタスクを委譲するため、`models.json` の effort 一覧には入れていない。
+- Claude Code 2.1.318 の `--effort` が受け付ける値は low、medium、high、xhigh、max（`claude --help` で確認）。モデルを実際に使えるかは、W1 と R1 の起動が成功したことで確認した。opus 5.5（deep の値）は今回起動しておらず、未確認。
+- Codex の `gpt-6.1-terra` medium、`gpt-6-luna` high／max、`gpt-6.1-sol` medium は、W2〜W4 と R2 の起動が成功したことでも確認した。
+
 ### 起動の失敗（試験の前段）
 
 - 最初は構成ごとに使い捨てのローカル clone を使った。しかし本体の policy guard の状態を共有しないため、Codex の最初のファイル読み取りがリポジトリのポリシー hook に拒否された。
