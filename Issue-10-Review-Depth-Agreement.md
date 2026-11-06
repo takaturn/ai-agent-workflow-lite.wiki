@@ -78,3 +78,6 @@
 - Reviewer（claude-sonnet-5-5 medium、読み取り専用）は `87e1c48` を見て FOCUSED と判定した。次元とゲートの点数は出していないため、モードだけを記録する。
 - Root の採点は Reviewer の起動後になった。順序が手順と異なるため、一致の集計には入れない。
 - 判定が割れた理由は、Reviewer が `MANDATED_REVIEW` を rubric どおりに適用しなかったためとみられる（推測）。Reviewer への依頼文にゲートの判定を求めていなかったことも一因。
+- 2件目の対象は `b903276..1cf5dc0`（トークン数の記録）。Root は Reviewer の結果を見る前に FULL と固定した（`MANDATED_REVIEW`=yes、次元は impact 1、scope 2、uncertainty 2、verification 1、recovery 0、routing score 6）。
+- Reviewer（claude-sonnet-5-5 medium、読み取り専用）は FOCUSED と判定した。次元は 2,2,3,3,1 と答えたが、3 は rubric の範囲（0〜2）外なので、一致の集計には入れない。ゲートの判定は出さなかった。
+- 2件とも、Reviewer が `MANDATED_REVIEW` を適用せずに深度を低めに付けた。依頼文でゲートの判定を明示的に求めなかったことが一因とみられる（推測）。次回は、依頼文に rubric のゲート表を含める。
