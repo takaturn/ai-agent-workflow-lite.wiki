@@ -170,3 +170,11 @@ PR #44 の `5ae9bf7` の runner で実行した。トークン数は `summary.js
 
 - Codex: 6回とも、結果を回収した時点で `token_usage` が記録された。
 - Claude: 再レビューの run で、Pane を閉じた後に `finish-agent.sh` が `token_usage` を記録した（費用 約 $0.123）。同じ worktree で動いていた Root 自身のセッションは対象にならなかった。
+
+### 再試験後の判定（2026-11-07）
+
+- Codex の開発（implement standard）を **Luna High（`gpt-6-luna` high）** にした。ユーザーの判断による。Terra Medium はどの tier にも残さない。
+- 理由: 2回とも合格し、API 換算の費用は Terra Medium の約2分の1〜5分の1だった。所要時間は約1.7倍に増える。
+- Luna Max は、Luna High より費用・時間ともに大きく、ばらつきも大きかったため採用しない。
+- 限界: タスクは小さなもの1種類、各2回だけ。難しい作業での品質は確かめていない。難しい作業は deep（Sol High）で扱う。
+- 上の「判定」表のうち、Codex の開発の行（Terra Medium を採用、Luna を保留）は、この判定で置き換える。
