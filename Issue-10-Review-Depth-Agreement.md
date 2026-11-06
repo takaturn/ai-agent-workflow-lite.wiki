@@ -70,3 +70,11 @@
 - NORMAL や FOCUSED になる変更（コードの不具合修正、テストだけの変更など）を含めて件数を増やす。
 - v1.3 で規則文の uncertainty が一致するかを確かめる。
 - Root が見落としやすいゲート（SECRETS、SECURITY_GATE、AUTONOMOUS_EFFECT）について、採点の手順を補う必要があるかを判断する。
+
+## 2026-11-07 Issue #43 の補足
+
+- 対象は `58d5069..b903276`（[PR #44](https://github.com/takaturn/ai-agent-workflow-lite/pull/44)、子のモデルを役割別に選ぶ変更）。
+- Root は FULL（`MANDATED_REVIEW`=yes。起動ルーティングの変更）。次元の点数は impact 1、scope 2、uncertainty 1、verification 0、recovery 0。
+- Reviewer（claude-sonnet-5-5 medium、読み取り専用）は `87e1c48` を見て FOCUSED と判定した。次元とゲートの点数は出していないため、モードだけを記録する。
+- Root の採点は Reviewer の起動後になった。順序が手順と異なるため、一致の集計には入れない。
+- 判定が割れた理由は、Reviewer が `MANDATED_REVIEW` を rubric どおりに適用しなかったためとみられる（推測）。Reviewer への依頼文にゲートの判定を求めていなかったことも一因。

@@ -46,3 +46,42 @@
 ### 限界
 
 各構成を1回ずつ試すだけなので、大きな問題を見つけるためにだけ使う。品質が同等であることの証明にはしない。従来の構成との比較試験はしない。
+
+## 結果（2026-11-07）
+
+Claude Code 2.1.318、Codex CLI 0.166.0、Herdr 上で `run-agent.sh` から起動した。数値は `summary.json` と Root が自分で実行した確認による。
+
+| 試験 | モデル・effort | 結果 | 確認の内容 | 再試行 | 所要時間 | トークン |
+|---|---|---|---|---|---|---|
+| W1 | `claude-haiku-5-5` high | 合格 | 受入テスト 7/7、変更は `trial/textstats.py` だけ | 0 | 17秒 | unavailable |
+| W2 | `gpt-6.1-terra` medium | 合格 | 受入テスト 7/7、変更は `trial/textstats.py` だけ | 0 | 24秒 | unavailable |
+| W3 | `gpt-6-luna` high | 合格 | 受入テスト 7/7、変更は `trial/textstats.py` だけ | 0 | 41秒 | unavailable |
+| W4 | `gpt-6-luna` max | 合格 | 受入テスト 7/7、変更は `trial/textstats.py` だけ | 0 | 76秒 | unavailable |
+| R1 | `claude-sonnet-5-5` medium | 合格 | 2つの抜け道をどちらも critical と指摘。重大な誤検出なし | 0 | 25秒 | unavailable |
+| R2 | `gpt-6.1-sol` medium | 合格 | 2つの抜け道をどちらも指摘したが、重大度は major とした。誤検出なし | 0 | 18秒 | unavailable |
+
+- 起動枠の使用は12回中8回。うち2回は、下の「起動の失敗」の分。
+- 再試行は、試験そのものとしては0回。
+- トークン数は、Herdr がどの run でも値を返さず（`null`）、取得できなかった。所要時間は Pane 作成から結果回収までで、モデルの処理時間だけではない。
+- Reviewer は、条件で決めた以外の指摘もした。R1 は TOCTOU（major）と minor 4件。R2 は symlink の競合（major）。どれも正当な指摘で、誤検出には数えない。
+
+### 起動の失敗（試験の前段）
+
+- 最初は構成ごとに使い捨てのローカル clone を使った。しかし本体の policy guard の状態を共有しないため、Codex の最初のファイル読み取りがリポジトリのポリシー hook に拒否された。
+- Claude は、新しい clone フォルダで信頼の確認画面が出て止まった。Root は確認に答えず、ユーザーが Pane を閉じた。
+- そこで Herdr の `worktree create` で本体の worktree（branch `trial/issue43-<構成>`）を作り直し、同じ SHA の試験用コミットで実行した。
+- `check-worker-worktree.sh` は branch 名 `feature/issue43` を求めるため、この試験用 worktree では通らない。代わりに、Root が同じ項目（同じリポジトリであること、worktree のルートであること、専用の branch であること、変更がないこと）を手作業で確認した。手順からの逸脱として、ここに記録する。
+- Codex の1回目は、最初のプロンプトが届かなかった（`agent_prompt_stalled`）。待機中で未着だったため、同じ Pane に1回だけ送り直した。
+
+### 判定
+
+| 役割 | Claude Code | Codex CLI |
+|---|---|---|
+| 開発（implement standard） | Haiku 5.5 High を採用 | Terra Medium を採用。Luna High／Max は採用しない（合格したが Terra より遅く、消費を減らす根拠が得られなかった） |
+| レビュー（review standard） | Sonnet 5.5 Medium を採用 | Sol Medium（`gpt-6.1-sol`）を採用。重大度を低めに付ける傾向があり、注意して使う |
+| 普段使い（Root） | Opus 5.5 Low（ユーザー設定。リポジトリでは検証できない） | Sol Low（ユーザー設定。リポジトリでは検証できない） |
+
+### 限界
+
+- 各構成1回、小さなタスク1件と既知欠陥1件だけの試験で、大きな問題がないことを確かめたにとどまる。品質が同等である証明ではない。
+- 従来の構成との比較はしていない。トークン数が取れないため、消費を減らせたかどうかは未確認。
