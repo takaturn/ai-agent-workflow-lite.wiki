@@ -1,9 +1,30 @@
-Welcome to the ai-agent-workflow-lite wiki!
+# 話題別の索引
 
-- [[設計原則と旧版の教訓|Design‐Principles]]
-- [[Issue #3: Herdr単独Worker実機E2E|Issue-3-Herdr-Single-Worker-E2E]]
-- [[Issue #5: 2 Worker並行実行・自律判断の受入検証|Issue-5-Two-Worker-Autonomous-Acceptance]]
-- [[Issue #10: review-depth-router 採点一致の記録|Issue-10-Review-Depth-Agreement]]
-- [[Issue #43: 役割別モデルの簡易試験|Issue-43-Model-Trial]]
-- [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]]
-- [[Issue #47: Wiki ノウハウの ctx 検索試験|Issue-47-Wiki-ctx-Search-Trial]]
+各行は「ページ — 1行の要約 — 語句」。1つのページが複数の話題に出ることがある。
+
+## 子の起動とモデル
+
+- [[Issue #43: 役割別モデルの試験|Issue-43-Model-Trial]] — 子の役割別モデル・effort の採用構成と試験結果 — `run-agent.sh`、light/standard/deep、`claude-haiku-5-5`、`claude-sonnet-5-5`、`claude-opus-5-5`、`gpt-6-luna`、`gpt-6.1-sol`
+- [[Issue #32: 委譲手段の選択と Agent hook|Issue-32-Delegation-Method]] — 内蔵 subagent と `orchestrate` の使い分けと、Agent tool の hook の実機観測 — `orchestrate`、`Agent`、PreToolUse、`.claude/settings.json`、Codex
+- [[Issue #3: Herdr単独Worker実機E2E|Issue-3-Herdr-Single-Worker-E2E]] — Herdr で Worker 1つを起動・監視・回収した実機記録 — Herdr、`run-agent.sh`、`herdr-context.sh`、fail closed
+- [[Issue #5: 2 Worker並行実行・自律判断の受入検証|Issue-5-Two-Worker-Autonomous-Acceptance]] — 2 Worker の並行実行と、並行・逐次・直接処理の判断の受入記録 — `orchestrate`、Worker、run 状態、受入・片付け
+- [[Issue #4: Worker別branch/worktree分離|Issue-4-Worktree-Isolation]] — Worker ごとの branch・worktree の割当と照合 — worktree、`feature/issue<N>`、`test-worktree.sh`
+
+## Root の終了と履歴
+
+- [[Issue #15: Root終了ゲートの設計判断と検証範囲|Issue-15-Root-Exit-Gate]] — Root の終了時に必要作業と子 run を照合する仕組みの設計と実機確認 — `work.json`、`root-exit-dispatch.py`、SessionStart、Stop hook、`finish-agent.sh`
+- [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]] — agent 履歴を当時の規則 revision と照合する監査の設計と結果 — `history-audit`、規則 revision、ctx
+
+## レビュー
+
+- [[Issue #10: review-depth-router 採点一致の記録|Issue-10-Review-Depth-Agreement]] — レビュー深度の採点が評価者間でどれだけ一致したかの記録 — `review-depth-router`、NORMAL/FOCUSED/FULL、rubric の版
+- [[Issue #11: review-findings 受入記録|Issue-11-Review-Findings-Acceptance]] — Reviewer の指摘を FIX/SKIP/STOP で判定する Skill のクロス CLI 受入 — `review-findings`、Codex、Claude Code、Copilot CLI
+
+## Wiki と検索
+
+- [[Issue #47: Wiki ノウハウの ctx 検索試験|Issue-47-Wiki-ctx-Search-Trial]] — Wiki のページを ctx に取り込んで検索した試験の結果 — ctx 2.4.1、`ctx import`、`--data-root`、`wiki-knowledge`
+- [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]] — 監査の途中で分かった ctx の復旧の記録を含む — ctx
+
+## 設計原則
+
+- [[設計原則と旧版の教訓|Design‐Principles]] — 作り直しの理由、残す価値、再導入しないもの、記録の置き場 — v0、旧テンプレート、Orchestrate、Herdr
