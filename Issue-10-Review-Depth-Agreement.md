@@ -73,11 +73,12 @@
 
 ## 2026-11-07 Issue #43 の補足
 
-- 対象は `58d5069..b903276`（[PR #44](https://github.com/takaturn/ai-agent-workflow-lite/pull/44)、子のモデルを役割別に選ぶ変更）。
-- Root は FULL（`MANDATED_REVIEW`=yes。起動ルーティングの変更）。次元の点数は impact 1、scope 2、uncertainty 1、verification 0、recovery 0。
-- Reviewer（claude-sonnet-5-5 medium、読み取り専用）は `87e1c48` を見て FOCUSED と判定した。次元とゲートの点数は出していないため、モードだけを記録する。
-- Root の採点は Reviewer の起動後になった。順序が手順と異なるため、一致の集計には入れない。
-- 判定が割れた理由は、Reviewer が `MANDATED_REVIEW` を rubric どおりに適用しなかったためとみられる（推測）。Reviewer への依頼文にゲートの判定を求めていなかったことも一因。
-- 2件目の対象は `b903276..1cf5dc0`（トークン数の記録）。Root は Reviewer の結果を見る前に FULL と固定した（`MANDATED_REVIEW`=yes、次元は impact 1、scope 2、uncertainty 2、verification 1、recovery 0、routing score 6）。
-- Reviewer（claude-sonnet-5-5 medium、読み取り専用）は FOCUSED と判定した。次元は 2,2,3,3,1 と答えたが、3 は rubric の範囲（0〜2）外なので、一致の集計には入れない。ゲートの判定は出さなかった。
-- 2件とも、Reviewer が `MANDATED_REVIEW` を適用せずに深度を低めに付けた。依頼文でゲートの判定を明示的に求めなかったことが一因とみられる（推測）。次回は、依頼文に rubric のゲート表を含める。
+[PR #44](https://github.com/takaturn/ai-agent-workflow-lite/pull/44) で2件を採点した。Reviewer はどちらも claude-sonnet-5-5 medium（読み取り専用）。2件とも一致の集計には入れない。
+
+| 対象 | 内容 | Root | Reviewer | 集計に入れない理由 |
+|---|---|---|---|---|
+| `58d5069..b903276` | 子のモデルを役割別に選ぶ | FULL（`MANDATED_REVIEW`=yes、次元 1,2,1,0,0） | FOCUSED（次元・ゲートの点数なし） | Root の採点が Reviewer の起動後になった。Reviewer の点数がない |
+| `b903276..1cf5dc0` | トークン数の記録 | FULL（`MANDATED_REVIEW`=yes、次元 1,2,2,1,0、Reviewer の結果を見る前に固定） | FOCUSED（次元 2,2,3,3,1、ゲートの判定なし） | Reviewer の次元に範囲（0〜2）外の値がある |
+
+- 次元は impact、scope、uncertainty、verification、recovery の順。
+- 2件とも、Reviewer が `MANDATED_REVIEW` を適用せずに深度を低めに付けた。依頼文でゲートの判定を求めなかったことが一因とみられる（推測）。次回は、依頼文に rubric のゲート表を含める。
