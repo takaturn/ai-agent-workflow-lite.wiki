@@ -27,6 +27,10 @@
 - [[Issue #55: Wiki の clone の許可ルールと反映の観測|Issue-55-Wiki-Clone-Permissions]] — Wiki の clone の Read/Edit の許可と、許可ルールの変更がどのセッションで効いたかの観測 — `.claude/settings.json`、`permissions.allow`、deny、worktree、信頼のダイアログ
 - [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]] — 監査の途中で分かった ctx の復旧の記録を含む — ctx
 
+## テストと CI
+
+- [[Issue #40: テスト群の肥大化を抑える規則と、CI の所要時間|Issue-40-Test-Accretion]] — テスト追加の規則、見直しの閾値、CI の工程ごとの時間、変異テストで分かった検出の穴 — `tests/README.md`、`tests/ci-step-times.py`、`step-times`、`$GITHUB_STEP_SUMMARY`、fixture の複製、変異テスト
+
 ## 設計原則
 
 - [[設計原則と旧版の教訓|Design‐Principles]] — 作り直しの理由、残す価値、再導入しないもの、記録の置き場 — v0、旧テンプレート、Orchestrate、Herdr
