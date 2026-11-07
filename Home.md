@@ -9,6 +9,7 @@
 - [[Issue #3: Herdr単独Worker実機E2E|Issue-3-Herdr-Single-Worker-E2E]] — Herdr で Worker 1つを起動・監視・回収した実機記録 — Herdr、`run-agent.sh`、`herdr-context.sh`、fail closed
 - [[Issue #5: 2 Worker並行実行・自律判断の受入検証|Issue-5-Two-Worker-Autonomous-Acceptance]] — 2 Worker の並行実行と、並行・逐次・直接処理の判断の受入記録 — `orchestrate`、Worker、run 状態、受入・片付け
 - [[Issue #4: Worker別branch/worktree分離|Issue-4-Worktree-Isolation]] — Worker ごとの branch・worktree の割当と照合 — worktree、`feature/issue<N>`、`test-worktree.sh`
+- [[Issue #46: 1つのIssueで2つのWriterを並べる branch の命名|Issue-46-Two-Writers-Per-Issue]] — 同じ Issue の2つの Writer の branch 名の判定と、割り当ての重複の判定 — `check-worker-worktree.sh`、`run-pair.sh`、`feature/issue<N>-<worker>`、`duplicate assignment`
 
 ## Root の終了と履歴
 
