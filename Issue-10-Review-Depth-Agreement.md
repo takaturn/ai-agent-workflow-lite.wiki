@@ -40,6 +40,8 @@
 | | | | Reviewer (Sonnet 5.5) | 1/2/1/1/0 | SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 | 2026-11-07 | PR #61（Issue #40、PR作成前の a7a673b..6ff8adc） | v1.3 | Root (Opus 5.5) | 1/2/2/1/0 | MANDATED_REVIEW | FULL | Root は step-times ジョブに渡す読み取り専用の `GH_TOKEN` と `gh api` を、AUTH・SECRETS・EXECUTION に当たらないとみなした。Reviewer は token の配布とネットワークアクセスの追加として yes。AUTONOMOUS_EFFECT は README の「閾値超過時に Root が Issue を作る」を Reviewer だけが yes。recovery は Reviewer が step summary と Issue 作成を外部の効果とみなした（条文の曖昧さ: 情報表示の出力を外部状態に数えるか） |
 | | | | Reviewer (Codex gpt-6.1-sol) | 1/2/2/1/2 | AUTH, SECRETS, EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
+| 2026-11-07 | PR #65（Issue #64、PR作成前の bce22df..33218d4） | v1.3 | Root (Opus 5.5) | 1/2/1/1/0 | MANDATED_REVIEW | FULL | ゲートと結論は一致。Reviewer は verification を 2 とした（`tests/test-skill-links.py` はリンクの構造だけを確かめ、Skill の振る舞いを確かめるテストがない）。Reviewer の他の次元は、Root が pane を閉じる前に回収しなかったため記録がない |
+| | | | Reviewer (Sonnet 5.5) | 未回収（verification=2 のみ） | MANDATED_REVIEW | FULL | |
 
 ### Issue #42（2026-11-07確認）
 
