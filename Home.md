@@ -23,6 +23,7 @@
 ## Wiki と検索
 
 - [[Issue #47: Wiki ノウハウの ctx 検索試験|Issue-47-Wiki-ctx-Search-Trial]] — Wiki のページを ctx に取り込んで検索した試験の結果 — ctx 2.4.1、`ctx import`、`--data-root`、`wiki-knowledge`
+- [[Issue #55: Wiki の clone の許可ルールと反映の観測|Issue-55-Wiki-Clone-Permissions]] — Wiki の clone の Read/Edit の許可と、許可ルールの変更がどのセッションで効いたかの観測 — `.claude/settings.json`、`permissions.allow`、deny、worktree、信頼のダイアログ
 - [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]] — 監査の途中で分かった ctx の復旧の記録を含む — ctx
 
 ## 設計原則
