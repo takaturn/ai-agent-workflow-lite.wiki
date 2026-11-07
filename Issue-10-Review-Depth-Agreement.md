@@ -82,3 +82,14 @@
 
 - 次元は impact、scope、uncertainty、verification、recovery の順。
 - 2件とも、Reviewer が `MANDATED_REVIEW` を適用せずに深度を低めに付けた。依頼文でゲートの判定を求めなかったことが一因とみられる（推測）。次回は、依頼文に rubric のゲート表を含める。
+
+## 2026-11-07 Issue #47 の補足
+
+1件を採点した。Reviewer は gpt-6.1-sol medium（Codex、読み取り専用）。Root の採点は Reviewer の起動前に固定し、Reviewer には見せていない。採点は、指摘なしのレビューのあと、同じ起動への追加の依頼で行った。
+
+| 対象 | 内容 | Root | Reviewer |
+|---|---|---|---|
+| `9cfcac9..c75a69a` | Wiki 記録の Skill と AGENTS.md の更新 | FULL（次元 2,2,1,1,2。yes: SECRETS、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | FULL（次元 2,2,2,2,2。yes: AUTH、SECRETS、EXECUTION、DESTRUCTIVE、AUTONOMOUS_EFFECT、MANDATED_REVIEW） |
+
+- モードは一致した。ゲートは AUTH、EXECUTION、DESTRUCTIVE が食い違い、いずれも Reviewer が厳しい側だった。Reviewer は、権限を広げない規則文でも、信頼境界・実行手順・Wiki ページの上書きの条件を新しく定めれば yes とした。
+- 次元は uncertainty と verification が食い違った。Root は「規則文で条件が加わる」ので uncertainty を1、テストが規則文を確かめないので verification を1とした。
