@@ -14,7 +14,7 @@
 ## Root の終了と履歴
 
 - [[Issue #15: Root終了ゲートの設計判断と検証範囲|Issue-15-Root-Exit-Gate]] — Root の終了時に必要作業と子 run を照合する仕組みの設計と実機確認 — `work.json`、`root-exit-dispatch.py`、SessionStart、Stop hook、`finish-agent.sh`
-- [[Issue #63: work.json version 2 の成果物の記録（plan）|Issue-63-Work-Plan-v2]] — 終了ゲートの work.json に成果物の一覧と並列／逐次の判断を加えた形式と、移行時の挙動 — `work.json`、version 2、`plan`、`root-exit-check.py`、`orchestrate`、`asked`
+- [[Issue #63: work.json version 2 の成果物の記録（plan）|Issue-63-Work-Plan-v2]] — 終了ゲートの work.json に成果物の一覧と並列／逐次の判断を加えた形式、移行時の挙動、Skill の評価の設計で足りなかった点 — `work.json`、version 2、`plan`、`root-exit-check.py`、`orchestrate`、`asked`、skill-creator、評価の設計
 - [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]] — agent 履歴を当時の規則 revision と照合する監査の設計と結果 — `history-audit`、規則 revision、ctx
 
 ## レビュー
