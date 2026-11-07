@@ -20,6 +20,7 @@
 
 - [[Issue #10: review-depth-router 採点一致の記録|Issue-10-Review-Depth-Agreement]] — レビュー深度の採点が評価者間でどれだけ一致したかの記録 — `review-depth-router`、NORMAL/FOCUSED/FULL、rubric の版
 - [[Issue #11: review-findings 受入記録|Issue-11-Review-Findings-Acceptance]] — Reviewer の指摘を FIX/SKIP/STOP で判定する Skill のクロス CLI 受入 — `review-findings`、Codex、Claude Code、Copilot CLI
+- [[Issue #64: Issue の案を示す前の確かめ方と、その評価|Issue-64-Issue-Draft-Verification]] — 設計を含む Issue の案を確かめる手順と、新旧の規則を subagent で比べた評価 — `github-issue-creation`、AGENTS.md、skill-creator、with-skill/baseline、Reviewer
 
 ## Wiki と検索
 
