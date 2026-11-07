@@ -38,6 +38,8 @@
 | | | | Reviewer (Codex gpt-6.1-sol) | 1/2/2/2/1 | EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 | 2026-11-07 | PR #60（Issue #46、PR作成前の 56012e9..a842dbd） | v1.3 | Root (Opus 5.5) | 1/2/1/0/0 | MANDATED_REVIEW | FULL | Root が SECURITY_GATE（重複判定から Issue を外す緩和）と AUTONOMOUS_EFFECT（Writer に割り当てられる branch の範囲）を見落とした。verification は、pair のテストがスタブであることと、紛らわしい名前を受け付ける側の確認がないことを Reviewer が重く見た |
 | | | | Reviewer (Sonnet 5.5) | 1/2/1/1/0 | SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
+| 2026-11-07 | PR #61（Issue #40、PR作成前の a7a673b..6ff8adc） | v1.3 | Root (Opus 5.5) | 1/2/2/1/0 | MANDATED_REVIEW | FULL | Root は step-times ジョブに渡す読み取り専用の `GH_TOKEN` と `gh api` を、AUTH・SECRETS・EXECUTION に当たらないとみなした。Reviewer は token の配布とネットワークアクセスの追加として yes。AUTONOMOUS_EFFECT は README の「閾値超過時に Root が Issue を作る」を Reviewer だけが yes。recovery は Reviewer が step summary と Issue 作成を外部の効果とみなした（条文の曖昧さ: 情報表示の出力を外部状態に数えるか） |
+| | | | Reviewer (Codex gpt-6.1-sol) | 1/2/2/1/2 | AUTH, SECRETS, EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 
 ### Issue #42（2026-11-07確認）
 
@@ -57,7 +59,7 @@
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
-| v1.3 | 6 | 6/6 | 6/6 | 0件 | 32/42 | 19/30 |
+| v1.3 | 7 | 7/7 | 7/7 | 0件 | 35/49 | 23/35 |
 
 ## 2026-11-01 初回（小実験）の条件と限界
 
