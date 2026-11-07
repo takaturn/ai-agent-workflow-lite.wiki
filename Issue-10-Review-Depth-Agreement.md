@@ -35,6 +35,19 @@
 | 2026-11-05 | Issue #32（PR作成前の 58d5069..61a3d13） | v1.3 | Root (Opus 5.5) | 1/2/2/1/0 | EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | 次元はすべて一致。AUTH は Reviewer だけが yes（低い確信度。permission mode による拒否を権限の判定とみなした） |
 | | | | Reviewer (Sonnet 5.5) | 1/2/2/1/0 | EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW, AUTH | FULL | |
 
+### Issue #42（2026-11-07確認）
+
+修正部分 `fe1368f..9d4336b` を再レビューした。Root の採点は起動前に固定し、Reviewer には提示していない。対象は github-pr-creation Skill の承認範囲・証跡・本文再照合の修正で、再レビューは静的読解のみ。
+
+| 評価者 | impact / scope / uncertainty / verification / recovery | yes のゲート | 判定 |
+| --- | --- | --- | --- |
+| Root (Codex) | 1 / 2 / 1 / 1 / 1 | AUTH, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL |
+| Reviewer (Claude Sonnet 5.5 medium) | 1 / 1 / 1 / 1 / 0 | AUTH, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL相当（強制ゲートによる分類） |
+
+ゲートは一致した。scope は Root が全PR作成時の共通規則、Reviewer が1つのSkillと依存先として評価した。recovery は Root がIssueの外部状態、Reviewer が文書のrevert容易性を評価した。Reviewer の採点には rubric 本文を渡しておらず、正式なrubric一致の集計には含めていない。
+
+初回レビューの7件の修正は再レビューで確認され、ブロッカーはなかった。Skillが後続の確認時に読み直されない可能性は Issue #42 の設計で受容済みの限界として残った。テストの成功はSkillの意味や実際のエージェント動作を証明しない。根拠となる最終commitは `9d4336be108f837a811cfdc595cbead3b6c95b16`。
+
 ## 集計
 
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
