@@ -9,7 +9,7 @@
 
 ## 条件
 
-- 時間は GitHub の ubuntu-latest の runner での値。ローカルの値は CI の約1.5〜2倍だった。
+- 時間は GitHub の ubuntu-latest の runner での値。ローカルとの比は工程によって違った（policy-guard はほぼ同じ、finish-agent はローカルが約2倍）。
 - 承認済みの fixture の中で絶対パスを持つのは、`.git/config` の remote URL と `FETCH_HEAD` だけだった。承認状態は内容のハッシュで照合するので、ディレクトリを丸ごと複製しても成り立つ。
 
 ## 根拠
