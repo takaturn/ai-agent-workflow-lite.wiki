@@ -42,6 +42,8 @@
 | | | | Reviewer (Codex gpt-6.1-sol) | 1/2/2/1/2 | AUTH, SECRETS, EXECUTION, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 | 2026-11-07 | PR #65（Issue #64、PR作成前の bce22df..33218d4） | v1.3 | Root (Opus 5.5) | 1/2/1/1/0 | MANDATED_REVIEW | FULL | ゲートと結論は一致。Reviewer は verification を 2 とした（`tests/test-skill-links.py` はリンクの構造だけを確かめ、Skill の振る舞いを確かめるテストがない）。Reviewer の他の次元は、Root が pane を閉じる前に回収しなかったため記録がない |
 | | | | Reviewer (Sonnet 5.5) | 未回収（verification=2 のみ） | MANDATED_REVIEW | FULL | |
+| 2026-11-07 | PR #66（Issue #63、PR作成前の a2ed179..7cdaa01） | v1.3 | Root (Opus 5.5) | 2/2/1/1/1 | MANDATED_REVIEW | FULL | ゲートで Root が DESTRUCTIVE（version 1 の宣言との互換性を失う変更。条文の「互換性を失う schema migration」に当たる）、EXECUTION・AUTONOMOUS_EFFECT（並列にしてよい条件の追加）を no とした。impact は Root が全 Root session に及ぶとして 2、Reviewer は回避手順があるので 1。uncertainty は Reviewer が Root と hook の間の状態の手順の変更として 2 |
+| | | | Reviewer (Codex gpt-6.1-sol) | 1/2/2/1/1 | EXECUTION, DESTRUCTIVE, AUTONOMOUS_EFFECT, MANDATED_REVIEW | FULL | |
 
 ### Issue #42（2026-11-07確認）
 
@@ -61,7 +63,7 @@
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
-| v1.3 | 7 | 7/7 | 7/7 | 0件 | 35/49 | 23/35 |
+| v1.3 | 8 | 8/8 | 8/8 | 0件 | 39/56 | 26/40 |
 
 ## 2026-11-01 初回（小実験）の条件と限界
 
