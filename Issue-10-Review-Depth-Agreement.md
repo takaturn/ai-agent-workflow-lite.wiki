@@ -93,3 +93,16 @@
 
 - モードは一致した。ゲートは AUTH、EXECUTION、DESTRUCTIVE が食い違い、いずれも Reviewer が厳しい側だった。Reviewer は、権限を広げない規則文でも、信頼境界・実行手順・Wiki ページの上書きの条件を新しく定めれば yes とした。
 - 次元は uncertainty と verification が食い違った。Root は「規則文で条件が加わる」ので uncertainty を1、テストが規則文を確かめないので verification を1とした。
+
+## 2026-11-07 Issue #45 の補足
+
+[PR #51](https://github.com/takaturn/ai-agent-workflow-lite/pull/51) で2件を採点した。Reviewer はどちらも gpt-6.1-sol high（Codex、読み取り専用）。依頼文で rubric の次元とゲートの採点を求めた。
+
+| 対象 | 内容 | Root | Reviewer | 集計 |
+|---|---|---|---|---|
+| `9cfcac9..5d04cb6` | 端末で確認する一括承認 `approve-plan` | FULL（次元 2,2,2,1,1。yes: AUTH、EXECUTION、MANDATED_REVIEW。Reviewer の起動前に固定） | FULL（次元 2,2,2,1,2。yes: AUTH、EXECUTION、DESTRUCTIVE、SECURITY_GATE、MANDATED_REVIEW） | 入れる |
+| `9cfcac9..8ec35d5` | `show-plan` と `--confirm` の2段階に変更 | 採点なし（設計変更後に採点し直さなかった） | FULL（次元 2,2,2,2,1。yes: AUTH、EXECUTION、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | 入れない（Root の点数がない） |
+
+- 1件目はモードが一致した。ゲートは DESTRUCTIVE と SECURITY_GATE が食い違い、どちらも Reviewer が厳しい側だった。Reviewer は、実際に見つけた不具合（`.used` の上書き、表示の偽装と途中失敗で残る承認）を根拠に yes とした。Root は差分の意図から no とした。
+- recovery は、Reviewer が `.used` の上書きを「revert で戻せない」として2とした。
+- 次回は、設計を変えたら Reviewer を起動する前に Root も採点し直す。
