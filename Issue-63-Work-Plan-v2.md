@@ -28,7 +28,8 @@
 - コード: `.agents/scripts/root-exit-check.py` の `declaration()`・`plan()`、`root-exit-dispatch.py` の `guide()`（`d6058a9`）。
 - テスト: `tests/test-root-exit-check.py` 16件・`tests/test-root-exit-dispatch.py` 11件が成功。件数は変わらず、既存の case を拡張した。
 - 変異テスト: `declaration()`・`plan()` の検査を1つずつ外した11の変異が、すべて検出された。
-- 移行の確認: worktree の dispatcher に Stop イベントを手で渡した。`asked` が false の session では、version 1 で `work` がある宣言が「work.json is invalid」の block になり、version 2 に直すと完了で終わった。`asked` が true の session では `root_exit_check_error` で止まった。
+- 実際の Stop hook での移行の確認（2026-11-08、main を `6f251f0` に更新したあと、この Issue の作業の session で）: `asked` が false のとき、version 1 で `work` がある宣言は「work.json is invalid」の block になった。version 2 に書き直すと、残った作業の一覧の block に変わった（宣言が受け付けられた）。そのあと `asked` が true の状態で version 1 に戻すと、`root_exit_check_error` で継続が止まった。
+- 移行の確認（merge 前）: worktree の dispatcher に Stop イベントを手で渡した。`asked` が false の session では、version 1 で `work` がある宣言が「work.json is invalid」の block になり、version 2 に直すと完了で終わった。`asked` が true の session では `root_exit_check_error` で止まった。
 - 独立レビュー: FULL（`MANDATED_REVIEW`）。Codex `gpt-6.1-sol` medium が2件を指摘し、どちらも修正した。採点は [[Issue #10: review-depth-router 採点一致の記録|Issue-10-Review-Depth-Agreement]] にある。
 - Skill の評価（skill-creator の手順、内蔵の読み取り専用 subagent を順に起動）:
   - 課題は #40 の成果物4項目、誤字1か所、別のファイルで共有の DB を使う2項目の3つ。
@@ -39,7 +40,6 @@
 
 - 終了ゲートは GitHub を読まないので、`source` が Issue 本文と合っているか、成果物の取りこぼしがないか、`reason` が妥当かは確かめない。着手前に書いたかも確かめない。
 - `work` を空にして `out_of_scope` を書けば、`plan` なしで終われる。
-- 実際に導入された Stop hook での移行の確認は、merge の後になる。上の移行の確認は手動の入力によるものである。
 - 工程ごとの時間は CI のログに出ないので、15 秒を超えた工程がないかは確かめていない。
 - Skill の文の効果は、上の評価の設計の不足のため、まだ測れていない。
 
@@ -51,4 +51,5 @@
 - 保護対象の Skill を変えたのに、Root は skill-creator による評価をしないまま完了と報告した。ユーザーに問われてから評価した。
 - Root は評価の結果を「差がない」とまとめたが、ユーザーから、テストを考える観点が足りないと指摘された。結論を「Skill の文の効果は示せていない」に直し、足りなかった点を結論の節に加えた。
 - 作業の途中で増えた作業について並列の判断をしていなかったことを、ユーザーに指摘された。結論の節に、実際に起きた取りこぼしとして加えた。
+- 新しい Issue #67（Skill の振る舞いを変える変更の評価）を、Reviewer の検証を通して作った。途中で作業が増えたときに挙げ直す規則は、別の Issue で扱うことにした。
 - ユーザーの指摘（訂正）を、Root はメモリにだけ残し、wiki-knowledge の手順で Wiki に記録していなかった。ユーザーに指摘されてから、このページを書き直した。
