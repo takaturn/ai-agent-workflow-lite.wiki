@@ -106,3 +106,11 @@
 - 1件目はモードが一致した。ゲートは DESTRUCTIVE と SECURITY_GATE が食い違い、どちらも Reviewer が厳しい側だった。Reviewer は、実際に見つけた不具合（`.used` の上書き、表示の偽装と途中失敗で残る承認）を根拠に yes とした。Root は差分の意図から no とした。
 - recovery は、Reviewer が `.used` の上書きを「revert で戻せない」として2とした。
 - 次回は、設計を変えたら Reviewer を起動する前に Root も採点し直す。
+
+## 2026-11-07 Issue #52 の補足
+
+[PR #53](https://github.com/takaturn/ai-agent-workflow-lite/pull/53) で Root だけが採点した。Reviewer は claude-sonnet-5-5（読み取り専用）で2回起動したが、依頼文で採点を求めなかったので、Reviewer の点数はない。
+
+| 対象 | 内容 | Root | Reviewer | 集計 |
+|---|---|---|---|---|
+| `8c0c104..fb136d4` | Issue 作成の Skill と AGENTS.md の1行 | FULL（次元 1,2,1,1,2。yes: SECRETS、AUTONOMOUS_EFFECT、MANDATED_REVIEW。Reviewer の起動前に固定） | 採点なし（依頼文で求めなかった） | 入れない（Reviewer の点数がない） |
