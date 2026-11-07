@@ -55,7 +55,7 @@
 | rubric | 件数 | 判定の一致 | 独立レビュー要否の一致 | 既存の必須レビューの見逃し | ゲート単位 | 次元単位 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
-| v1.3 | 4 | 4/4 | 4/4 | 0件 | 23/28 | 14/20 |
+| v1.3 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 15/25 |
 
 ## 2026-11-01 初回（小実験）の条件と限界
 
@@ -129,3 +129,14 @@
 | 対象 | 内容 | Root | Reviewer | 集計 |
 |---|---|---|---|---|
 | `8c0c104..fb136d4` | Issue 作成の Skill と AGENTS.md の1行 | FULL（次元 1,2,1,1,2。yes: SECRETS、AUTONOMOUS_EFFECT、MANDATED_REVIEW。Reviewer の起動前に固定） | 採点なし（依頼文で求めなかった） | 入れない（Reviewer の点数がない） |
+
+## 2026-11-07 Issue #55 の補足
+
+[PR #57](https://github.com/takaturn/ai-agent-workflow-lite/pull/57) で1件を採点した。Reviewer は gpt-6.1-sol medium（Codex、読み取り専用）。Root の採点は Reviewer の起動前に固定し、Reviewer には見せていない。依頼文で rubric の次元とゲートの採点を求めた。
+
+| 対象 | 内容 | Root | Reviewer | 集計 |
+|---|---|---|---|---|
+| `03aeeb9..8ba8434` | Wiki の clone の Read/Edit の許可ルール | FULL（次元 1,2,0,1,1。yes: EXECUTION、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | FULL（次元 2,2,2,2,2。yes: AUTH、SECRETS、EXECUTION、DESTRUCTIVE、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | 入れる |
+
+- モードは一致した。ゲートは AUTH、SECRETS、DESTRUCTIVE が食い違い、いずれも Reviewer が厳しい側だった。Reviewer は、許可が clone の `.git/` を含むこと（後続の git 操作の入力を変えられる経路）を根拠に yes とした。Root はこの経路を見落とした。
+- 次元はすべて Reviewer が同じか厳しい側だった。uncertainty は、Root が「静的な許可ルールだけ」として0、Reviewer が共用の clone と後続の git 操作の順序への影響として2とした。
