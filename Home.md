@@ -4,6 +4,7 @@
 
 ## 子の起動とモデル
 
+- [[Issue #71: 子の最終応答を result.md に取り出す|Issue-71-Result-File]] — 子のセッション記録から最終応答を取り出して Root が1回で読む仕組みと、その評価 — `run-agent.sh`、`session-result.py`、`result.md`、`result_path`、`herdr agent read`、`orchestrate`
 - [[Issue #43: 役割別モデルの試験|Issue-43-Model-Trial]] — 子の役割別モデル・effort の採用構成と試験結果 — `run-agent.sh`、light/standard/deep、`claude-haiku-5-5`、`claude-sonnet-5-5`、`claude-opus-5-5`、`gpt-6-luna`、`gpt-6.1-sol`
 - [[Issue #32: 委譲手段の選択と Agent hook|Issue-32-Delegation-Method]] — 内蔵 subagent と `orchestrate` の使い分けと、Agent tool の hook の実機観測 — `orchestrate`、`Agent`、PreToolUse、`.claude/settings.json`、Codex
 - [[Issue #3: Herdr単独Worker実機E2E|Issue-3-Herdr-Single-Worker-E2E]] — Herdr で Worker 1つを起動・監視・回収した実機記録 — Herdr、`run-agent.sh`、`herdr-context.sh`、fail closed
