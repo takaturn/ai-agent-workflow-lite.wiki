@@ -26,7 +26,7 @@
 - [[Issue #11: review-findings 受入記録|Issue-11-Review-Findings-Acceptance]] — Reviewer の指摘を FIX/SKIP/STOP で判定する Skill のクロス CLI 受入 — `review-findings`、Codex、Claude Code、Copilot CLI
 - [[Issue #64: Issue の案を示す前の確かめ方と、その評価|Issue-64-Issue-Draft-Verification]] — 設計を含む Issue の案を確かめる手順と、新旧の規則を subagent で比べた評価 — `github-issue-creation`、AGENTS.md、skill-creator、with-skill/baseline、Reviewer
 - [[Issue #67: 規則を変える Skill・AGENTS.md の変更の評価|Issue-67-Behavior-Evaluation]] — 振る舞いの評価を必要作業にする条件と、新旧の規則を subagent で比べた結果（#63 の評価の作り直しを含む） — `orchestrate` Routing 6、AGENTS.md、再現の課題、再現の課題の作り方、原文、対照の課題、Explore、Reviewer
-- [[Issue #76: 評価のケースを判断の時点の原文で作る|Issue-76-Case-Source-Material]] — 評価のケースに判断の時点の材料を原文で渡し、評価者の見積もりを入れない規則と、新旧の比較（効果は示せていない） — `orchestrate` Routing 6、評価の設計、再現の課題、原文、見積もり、Explore
+- [[Issue #76: 評価のケースを判断の時点の原文で作る|Issue-76-Case-Source-Material]] — 評価のケースに判断の時点の材料を原文で渡し、評価者の見積もりを入れない規則と、新旧の比較（再評価で変更前 0/3・変更後 3/3） — `orchestrate` Routing 6、評価の設計、再現の課題、原文、見積もり、Explore
 
 ## Wiki と検索
 
