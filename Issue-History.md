@@ -1,0 +1,32 @@
+# Issue別の履歴
+
+## 記録の一覧
+
+- [[設計原則と旧テンプレートから得た教訓|Design‐Principles]]
+- [[Issue #10: review-depth-router 採点一致の記録|Issue-10-Review-Depth-Agreement]]
+- [[Issue #11: review-findings 受入記録|Issue-11-Review-Findings-Acceptance]]
+- [[Issue #15: Root終了ゲートの設計判断と検証範囲|Issue-15-Root-Exit-Gate]]
+- [[Issue #17: 履歴監査Skillの設計判断と実履歴での結果|Issue-17-History-Audit]]
+- [[Issue #3: Herdr単独Worker実機E2E|Issue-3-Herdr-Single-Worker-E2E]]
+- [[Issue #32 委譲手段の選択と Agent hook|Issue-32-Delegation-Method]]
+- [[Issue #4: Worker別branch/worktree分離|Issue-4-Worktree-Isolation]]
+- [[Issue #40: テスト群の肥大化を抑える規則と、CI の所要時間|Issue-40-Test-Accretion]]
+- [[Issue #43: 役割別モデルの試験|Issue-43-Model-Trial]]
+- [[Issue #46: 1つのIssueで2つのWriterを並べる branch の命名|Issue-46-Two-Writers-Per-Issue]]
+- [[Issue #47: Wiki ノウハウの ctx 検索試験|Issue-47-Wiki-ctx-Search-Trial]]
+- [[Issue #5: 2 Worker並行実行・自律判断の受入検証|Issue-5-Two-Worker-Autonomous-Acceptance]]
+- [[Issue #55: Wiki の clone の許可ルールと反映の観測|Issue-55-Wiki-Clone-Permissions]]
+- [[Issue #62: 拒否処理の未検出変異への検出テスト|Issue-62-Reject-Path-Mutants]]
+- [[Issue #63: work.json version 2 の成果物の記録（plan）|Issue-63-Work-Plan-v2]]
+- [[Issue #64: Issue の案を示す前の確かめ方と、その評価|Issue-64-Issue-Draft-Verification]]
+- [[Issue #67: 規則を変える Skill・AGENTS.md の変更の評価|Issue-67-Behavior-Evaluation]]
+- [[Issue #68: 作業が増えて plan が変わらないときの終了ゲートの検出|Issue-68-Replan-Detection]]
+- [[Issue #71: 子の最終応答を result.md に取り出す|Issue-71-Result-File]]
+- [[Issue #72: PR後のFIXの分担と評価|Issue-72-Post-PR-Fixes]]
+- [[Issue #76: 評価のケースを判断の時点の原文で作る|Issue-76-Case-Source-Material]]
+
+## 記録の時点
+
+この索引は2026-11-08に確認したWikiの版から作成した。各ページは当時の条件と経緯を含む。途中の「未完了」が後の節で更新されているページがある。現在のPR・Issue状態は各GitHubページの情報になる。
+
+目的から探す入口: [[Home]]。
