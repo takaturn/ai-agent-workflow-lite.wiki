@@ -24,6 +24,7 @@
 - [[Issue #71: 子の最終応答を result.md に取り出す|Issue-71-Result-File]]
 - [[Issue #72: PR後のFIXの分担と評価|Issue-72-Post-PR-Fixes]]
 - [[Issue #76: 評価のケースを判断の時点の原文で作る|Issue-76-Case-Source-Material]]
+- [[Issue #80: 比較の土台をそろえ、評価が採用を支えないときは採否を示す|Issue-80-Comparison-Base-and-Adoption]]
 
 ## 記録の時点
 

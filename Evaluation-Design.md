@@ -30,3 +30,4 @@
 - [[Issue-64-Issue-Draft-Verification]]
 - [[Issue-67-Behavior-Evaluation]]
 - [[Issue-76-Case-Source-Material]]
+- [[Issue-80-Comparison-Base-and-Adoption]]
