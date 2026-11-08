@@ -32,6 +32,7 @@
 ## テストと CI
 
 - [[Issue #40: テスト群の肥大化を抑える規則と、CI の所要時間|Issue-40-Test-Accretion]] — テスト追加の規則、見直しの閾値、CI の工程ごとの時間、変異テストで分かった検出の穴 — `tests/README.md`、`tests/ci-step-times.py`、`step-times`、`$GITHUB_STEP_SUMMARY`、fixture の複製、変異テスト
+- [[Issue #62: 拒否処理の未検出変異への検出テスト|Issue-62-Reject-Path-Mutants]] — policy-guard と publication-check の未検出変異5件を検出した assert、同値の1件、NUL を含む commit の作り方 — `policy-guard.py`、`publication-check.py`、変異テスト、`hash-object --literally`、`pre-push`
 
 ## 設計原則
 
