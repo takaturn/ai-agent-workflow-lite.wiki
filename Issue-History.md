@@ -25,6 +25,7 @@
 - [[Issue #72: PR後のFIXの分担と評価|Issue-72-Post-PR-Fixes]]
 - [[Issue #76: 評価のケースを判断の時点の原文で作る|Issue-76-Case-Source-Material]]
 - [[Issue #80: 比較の土台をそろえ、評価が採用を支えないときは採否を示す|Issue-80-Comparison-Base-and-Adoption]]
+- [[Issue #82: 進め方の学びの追記先と、移った学びの扱い|Issue-82-Lesson-Destination]]
 
 ## 記録の時点
 
