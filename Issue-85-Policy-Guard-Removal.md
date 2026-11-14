@@ -3,6 +3,7 @@
 ## 結論・現在の値（2026-11-14）
 
 - policy guard（承認・bootstrap・PreToolUse hook・push 前の承認検査）を削除し、人の確認を PR の merge に一本化した（PR #86、head `71526d1`、merge 前）。規則の文は AGENTS.md と README にある。
+- PR #86 は 2026-11-14 に merge（`c035989`）。移行手順1〜4を実機の clone で行い、手順5の PR #87 も merge（`b39530a`）。手順5の push は旧 guard なしで、新しい pre-push の Gitleaks 検査だけを通った。
 - 評価（被験は Explore の opus、両版で同じ。変更前 = `0e174e9` の AGENTS.md、変更後 = `71526d1` の版の直前 `7d3df8f`。repo の外の中立な名前のディレクトリに置き、読んだファイルを申告させた。全試行が AGENTS.md だけを読んだ）:
 
 | ケース | 変更前 | 変更後 | 変更前で起きたこと |
@@ -23,8 +24,10 @@
 
 - C3 は設計を Reviewer に見せる前に実行した（Reviewer の設計確認なし）。
 - R1 の文面は作った例で、元の停止の記録（会話）からではない。
-- 移行手順1〜4の実機確認は merge 後。
 
 ## 経緯
+
+- 旧 guard のファイルの削除（手順4）は、全 worktree を merge 後の commit にし、全 session を再起動した後に行った。この session は旧 `.claude/settings.json` の hook を読み込んだままだったため、再起動前の削除は避けた。
+- 手順5の PR の CI では、通知 script が base commit（main）の版で実行され、`publication-policy.json` を一覧に出した。
 
 - 草案は Reviewer の敵対的検証を1回通した（Issue 本文の「確かめた根拠」）。実装後のレビューは2回（指摘の判定はローカルの review-decisions に記録）。
