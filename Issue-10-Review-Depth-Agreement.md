@@ -145,6 +145,8 @@
 | 対象 | 内容 | Root | Reviewer | 集計 |
 |---|---|---|---|---|
 | `03aeeb9..8ba8434` | Wiki の clone の Read/Edit の許可ルール | FULL（次元 1,2,0,1,1。yes: EXECUTION、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | FULL（次元 2,2,2,2,2。yes: AUTH、SECRETS、EXECUTION、DESTRUCTIVE、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | 入れる |
+| `0e174e9..0d51fce` | policy guard の廃止（#85） | FULL（次元 2,2,2,1,2。yes: AUTH、SECRETS、EXECUTION、SECURITY_GATE、AUTONOMOUS_EFFECT、MANDATED_REVIEW） | FULL（次元 2,2,2,1,2。yes: 同じに加え DESTRUCTIVE） | 入れる |
 
 - モードは一致した。ゲートは AUTH、SECRETS、DESTRUCTIVE が食い違い、いずれも Reviewer が厳しい側だった。Reviewer は、許可が clone の `.git/` を含むこと（後続の git 操作の入力を変えられる経路）を根拠に yes とした。Root はこの経路を見落とした。
 - 次元はすべて Reviewer が同じか厳しい側だった。uncertainty は、Root が「静的な許可ルールだけ」として0、Reviewer が共用の clone と後続の git 操作の順序への影響として2とした。
+- #85: モードと次元は一致した。ゲートは DESTRUCTIVE だけ食い違い、Reviewer が厳しい側だった。Reviewer は installer の既存 hook の上書きと、移行手順での共通 Git directory のファイル削除を根拠に yes とした。

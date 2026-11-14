@@ -26,6 +26,7 @@
 - [[Issue #76: 評価のケースを判断の時点の原文で作る|Issue-76-Case-Source-Material]]
 - [[Issue #80: 比較の土台をそろえ、評価が採用を支えないときは採否を示す|Issue-80-Comparison-Base-and-Adoption]]
 - [[Issue #82: 進め方の学びの追記先と、移った学びの扱い|Issue-82-Lesson-Destination]]
+- [[Issue #85: ローカルの保護対象承認の廃止と、PR の merge への一本化|Issue-85-Policy-Guard-Removal]]
 
 ## 記録の時点
 
