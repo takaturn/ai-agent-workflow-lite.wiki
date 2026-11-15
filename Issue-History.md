@@ -27,7 +27,7 @@
 - [[Issue #80: 比較の土台をそろえ、評価が採用を支えないときは採否を示す|Issue-80-Comparison-Base-and-Adoption]]
 - [[Issue #82: 進め方の学びの追記先と、移った学びの扱い|Issue-82-Lesson-Destination]]
 - [[Issue #85: ローカルの保護対象承認の廃止と、PR の merge への一本化|Issue-85-Policy-Guard-Removal]]
-- [[Issue #88: 後で行う作業を挙げる前の、Issue 本文と理由の出典の確かめ方|Issue-88-Later-Work-Check]]
+- [[Issue #88: 後で行う作業を挙げる前の確かめ方（見送り）|Issue-88-Later-Work-Check]]
 
 ## 記録の時点
 
