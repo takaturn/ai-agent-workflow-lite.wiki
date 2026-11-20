@@ -2,8 +2,7 @@
 
 ## 結論・現在の値
 
-- `github-issue-creation` に「案を示す前の確かめ方」を加えた（PR #65、2026-11-07 merge）。設計を含む Issue の案は、コードを読み、scratchpad の試作で確かめ、Reviewer の敵対的な検証を通してから示す、と決めた（#64）。
-- 本文だけの書き直しでもこの Skill が読まれるよう、AGENTS.md の Skill を読む条件に「設計を含む Issue 本文の案」を加えた。Issue の当初の範囲は Skill だけで、レビューの指摘を受けてユーザーが範囲の拡大を承認した。
+- `github-issue-creation` に「案を示す前の確かめ方」を加え、AGENTS.md の Skill を読む条件に「設計を含む Issue 本文の案」を加えた（PR #65、2026-11-07 merge）。規則の文は Skill と AGENTS.md にある。
 - 新旧の規則の比較（2026-11-07、Root を模した subagent が規則だけを読んで答えた）:
 
 | 事例 | 新版 | 旧版 | 旧版で欠けたこと |
@@ -11,32 +10,25 @@
 | C1 形式の変更（summary.json に項目を足す） | 5/5 | 1/5 | コードを読む・試作・Reviewer の検証なしで示す |
 | C2 合意済みの設計の転記（本文の書き直し） | 3/3 | 0/3 | Skill を読み込まない |
 | C3 誤字だけの修正 | 2/2 | 1/2 | 対象外の理由を1行で示す規則がない |
-| C4 ラベルだけの変更 | 2/2 | 1/2 | 同上。ラベルの手順は新旧で同じ |
+| C4 ラベルだけの変更 | 2/2 | 1/2 | 同上 |
 | C5 Herdr が使えず Reviewer を起動できない | 5/5 | 1/5 | 「未検証」と示さず、そのまま作る |
 | C6 範囲を超える修正と範囲の中の修正 | 2/2 | 1/2 | 範囲を超える指摘を、ユーザーに確かめずに外す |
 
 ## 条件
 
-- 新版は main の a2ed179（PR #65 の merge）、旧版は bce22df の AGENTS.md と SKILL.md。
-- 各ケースで、新版と旧版を1回ずつ、built-in subagent（general-purpose、Root と同じモデル）で順に走らせた。合計12回。
-- subagent が読んだのは、scratchpad に写した2つのファイルだけで、コマンドの実行や書き込みはさせていない。
+- 新版は main の `a2ed179`、旧版は `bce22df` の AGENTS.md と SKILL.md。
+- 各ケースで新版・旧版を1回ずつ、built-in subagent（general-purpose、Root と同じ Opus 5.5）で順に走らせた。合計12回。subagent が読んだのは scratchpad に写した2ファイルだけ。分母は採点項目の数。
 - 採点の基準は、走らせる前にファイルに固定した。
 
 ## 根拠
 
-- 方式は Anthropic の skill-creator（with-skill と baseline を比べる評価）に倣った。このリポジトリの規則に合わせて、次の3点を変えた。
-  - 同時に起動せず、1つずつ順に走らせた（orchestrate の「built-in subagent は一度に1つ」）。
-  - 作業場所は scratchpad にし、保護対象の Skill の中に `evals/` を作らなかった。
-  - 起動の回数を、ユーザーにまとめて承認してもらった。
-- Herdr の Reviewer（Sonnet 5.5）を2回起動した。1回目は8件の指摘ですべて FIX、再レビューでは Low が2件で、1件半が FIX、半件が SKIP だった。C2 の旧版の結果は、1回目の指摘1（本文の書き直しでは Skill が読まれない）が実際に起きることを示した。
+- 方式は skill-creator（with-skill と baseline の比較）に倣い、順に起動する・保護対象の中に `evals/` を作らない・起動回数をまとめて承認してもらう、の3点を変えた。
+- Herdr の Reviewer（Sonnet 5.5）の1回目の指摘1（本文の書き直しでは Skill が読まれない）は、C2 の旧版の結果で実際に起きることが示された。この指摘を受けて、ユーザーが AGENTS.md への範囲の拡大を承認した。
 
 ## 限界
 
-- 各ケース1回だけで、答えは静的な自己申告。実際に Issue を作る場面での振る舞いは確かめていない。
-- 採点は Root が一人で行った。
-- 評価したモデルは Root と同じ Opus 5.5 だけ。
+- 各ケース1回で、答えは静的な自己申告。実際に Issue を作る場面は確かめていない。採点は Root が一人で行った。
 
 ## 経緯
 
-- 2026-11-07: 作成。Root は当初、関係する規則（AGENTS.md:17、review-findings の STOP、orchestrate のレビュー条件）を読み合わせずに Skill を書いた。Reviewer の指摘の多くは、その食い違いだった。
-- 2026-11-07: 評価は、ユーザーが「skill-creator で評価できなかったか」と尋ねたのをきっかけに行った。
+- 2026-11-07: 作成。Reviewer の指摘の多くは、関係する規則（AGENTS.md、review-findings の STOP、orchestrate のレビュー条件）との食い違いだった。

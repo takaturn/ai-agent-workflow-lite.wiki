@@ -9,6 +9,7 @@
 | 中断 | AへのEsc後もBがworkingを継続し完了 | #5。Aの背景プロセス全停止は未確認 |
 | 状態と片付け | returnedとRoot受入、cleanupを区別。受入後に対象Pane閉鎖とlayoutを確認 | #5、`04a625a`の記録 |
 | 最終応答ファイル | Claude Reviewer実runで8067バイトのresult.mdを回収。過去のClaude/Codex記録各1件からも抽出 | 2026-11-08、#71、`1e56634` |
+| 割り当てたworktreeでの起動 | `--worktree`でrunnerが起動前に割り当てを確かめ、子のcwd・summary・予約に使う。違うworktree・汚れ・別repository・reviewでの指定は拒否 | 2026-11-20、#77、`47c872a`（shellのテスト） |
 
 ## 条件
 
@@ -26,10 +27,6 @@
 
 関連: [[トラブルと原因|Troubleshooting]]、[[モデル選択と委譲費用の実測|Model-and-Cost-Findings]]。
 
-## 出典・経緯
+## 出典
 
-記録を整理した日: 2026-11-08。以下は出典に記された時点の結果で、今回の再測定ではない。参照したWikiの版は `d5acd453b8a0d1ad856e529b22295f7d3e26313b`。
-
-- [[Issue-3-Herdr-Single-Worker-E2E]]
-- [[Issue-5-Two-Worker-Autonomous-Acceptance]]
-- [[Issue-71-Result-File]]
+[[Issue-3-Herdr-Single-Worker-E2E]]、[[Issue-5-Two-Worker-Autonomous-Acceptance]]、[[Issue-71-Result-File]]、[[Issue-77-Assigned-Worktree-Check]]

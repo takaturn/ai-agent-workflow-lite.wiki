@@ -33,9 +33,6 @@ Sonnet mediumのレビューは25秒・CLI算出$0.0522、Sol mediumは18秒・�
 
 light/deepは#43で未試験。model可用性・価格・設定の現在値は今回未確認。#72の比較は同時の無作為実験ではなく過去履歴との比較で、委譲が得になる大規模ケースは未実測。
 
-## 出典・経緯
+## 出典
 
-記録を整理した日: 2026-11-08。以下は出典に記された時点の結果で、今回の再測定ではない。参照したWikiの版は `d5acd453b8a0d1ad856e529b22295f7d3e26313b`。
-
-- [[Issue-43-Model-Trial]]
-- [[Issue-72-Post-PR-Fixes]]
+[[Issue-43-Model-Trial]]、[[Issue-72-Post-PR-Fixes]]

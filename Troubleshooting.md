@@ -10,7 +10,7 @@
 | prompt通信失敗後、再投入してよいか | 通信切断後も元Workerは完了した | 元接続から回収。通信失敗だけでは未実行と判定できなかった | [[Issue-3-Herdr-Single-Worker-E2E]] |
 | clean検査なのに不正な割当が通る | git statusの失敗を空出力としてclean扱い | exit確認を追加、破損indexの実Git fixtureで修正前FAIL→修正後PASS | [[Issue-4-Worktree-Isolation]] |
 | Bashのjob-control警告 | 端末なしの対話Bashで同種警告を再現 | 非対話/制御PTYでは出ず。最初に警告を出したプロセス自体は未同定 | [[Issue-3-Herdr-Single-Worker-E2E]] |
-| Writerが別worktreeを直し、テストはRoot側で実行 | runnerをRootのcwdから起動 | #72で起動元cwdへの依存を確認し、記述に反映 | [[Issue-72-Post-PR-Fixes]] |
+| Writerが別worktreeを直し、テストはRoot側で実行 | runnerをRootのcwdから起動すると子はRootのcwdで始まる | #77で`--worktree`を加え、runnerが割り当てを確かめて子のcwdにする。省いたときは警告だけ | [[Issue-72-Post-PR-Fixes]]、[[Issue-77-Assigned-Worktree-Check]] |
 | result.mdが取り出せない | 候補なし/複数、完了本文なし、記録形式依存 | nullと画面へのfallbackを記録。固有識別子による対応ではない | [[Issue-71-Result-File]] |
 
 ### 権限・信頼
@@ -29,6 +29,7 @@
 |---|---|---|---|
 | 検索を含む複合コマンドがexit 1 | 正規表現の不一致で同じ表示を再現 | RTK障害の根拠はなし。過去の各段階のexitは未記録 | [[Issue-3-Herdr-Single-Worker-E2E]] |
 | Wikiだけの索引にCLI履歴が混ざる | data-rootを分けてもdaemonが履歴を自動検出 | 空HOME/XDGでCustomのみを確認。正式保証は未確認 | [[Issue-47-Wiki-ctx-Search-Trial]] |
+| 被験がSkillを「ない」と申告する | RTKが`find`等の出力で`.agents/`の中を省く（`[+1 hidden]`） | ファイルをReadで直接開くよう文面に足すと全試行が開いた | [[Issue-88-Later-Work-Check]] |
 | ctx更新後、索引が使えない | 実行ファイルの記録と配置先のgroup書込み権限によりowner-safe検査で拒否 | 人の端末で権限復旧・setup後に再索引。収録は部分的 | [[Issue-17-History-Audit]] |
 
 ### 計測・評価
@@ -40,27 +41,23 @@
 | 採点モードは一致するのに判断が異なる | 必須ゲートでFULLに揃っても次元・ゲートに差 | #10は版ごとにモード・ゲート・次元を別集計 | [[Issue-10-Review-Depth-Agreement]] |
 | dirty treeの変更を同一revisionと誤認 | 内容hashだけでは削除やmode-only変更を区別できない | PR #13の修正とGit fixture5ケースで確認 | [[Issue-11-Review-Findings-Acceptance]] |
 
+### Git・公開
+
+| 症状・疑問 | 確認した原因・条件 | 解決・確認結果と限界 | 出典 |
+|---|---|---|---|
+| squashの差分が別PRの変更を消す | `git reset --soft origin/main`の時点でorigin/mainが別PRのmergeで進んでいた | push前に気づいて作り直した | [[Issue-80-Comparison-Base-and-Adoption]] |
+| `rev-list <base> -- <path>`が過去の版を落とす | 既定の履歴の簡略化がmergeで捨てられた側を省く | `--full-history`が要った | [[Issue-85-Policy-Guard-Removal]] |
+| hookの`--upgrade`で未mergeの版を入れられる | 手元の`refs/remotes/<remote>/HEAD`を信じていた | `ls-remote --symref`でremoteのHEADと照合するよう直した | [[Issue-85-Policy-Guard-Removal]] |
+| `gh issue view`の読み戻しが一致しない | 本文の末尾の改行が落ちる | 末尾の空白を除いて比べた | [[Issue-67-Behavior-Evaluation]] |
+
 ## 条件・根拠
 
-各行は出典の当時の版に対する観測。表は今回の再実行や現在の環境の診断ではない。設計・詳しい検証条件は[[設計判断|Design-Decisions]]と[[検証で分かったこと|Validation-Findings]]から参照できる。
+各行は出典の当時の版に対する観測。表は今回の再実行や現在の環境の診断ではない。設計・詳しい検証条件は[[Home]]の各ページにある。
 
 ## 限界
 
 原因未確定の観測は推測のまま残した。CLI更新後も同じ挙動になることや、対処を現在の環境へ適用できることは今回検証していない。
 
-## 出典・経緯
+## 出典
 
-記録を整理した日: 2026-11-08。以下は出典に記された時点の結果で、今回の再測定ではない。参照したWikiの版は `d5acd453b8a0d1ad856e529b22295f7d3e26313b`。
-
-- [[Issue-3-Herdr-Single-Worker-E2E]]
-- [[Issue-4-Worktree-Isolation]]
-- [[Issue-10-Review-Depth-Agreement]]
-- [[Issue-11-Review-Findings-Acceptance]]
-- [[Issue-17-History-Audit]]
-- [[Issue-32-Delegation-Method]]
-- [[Issue-43-Model-Trial]]
-- [[Issue-47-Wiki-ctx-Search-Trial]]
-- [[Issue-55-Wiki-Clone-Permissions]]
-- [[Issue-71-Result-File]]
-- [[Issue-72-Post-PR-Fixes]]
-- [[Issue-76-Case-Source-Material]]
+[[Issue-3-Herdr-Single-Worker-E2E]]、[[Issue-4-Worktree-Isolation]]、[[Issue-10-Review-Depth-Agreement]]、[[Issue-11-Review-Findings-Acceptance]]、[[Issue-17-History-Audit]]、[[Issue-32-Delegation-Method]]、[[Issue-43-Model-Trial]]、[[Issue-47-Wiki-ctx-Search-Trial]]、[[Issue-55-Wiki-Clone-Permissions]]、[[Issue-71-Result-File]]、[[Issue-72-Post-PR-Fixes]]、[[Issue-76-Case-Source-Material]]、[[Issue-77-Assigned-Worktree-Check]]、[[Issue-80-Comparison-Base-and-Adoption]]、[[Issue-85-Policy-Guard-Removal]]、[[Issue-88-Later-Work-Check]]

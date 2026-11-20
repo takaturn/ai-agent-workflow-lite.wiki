@@ -2,11 +2,11 @@
 
 ## 結論・現在の値
 
-- `.claude/settings.json` の `permissions` に、Wiki の clone（`~/ghq/github.com/takaturn/ai-agent-workflow-lite.wiki/**`）の `Read` と `Edit` の allow と、その `.git/**` の `Edit` の deny を置いている（2026-11-07 確認、本体 commit `cf2a0c3`）。
+- `.claude/settings.json` の `permissions` に、Wiki の clone の中の `Read` と `Edit` の allow と、その `.git/**` の `Edit` の deny を置いている（2026-11-07 確認、本体 commit `cf2a0c3`）。
 - 変更後に新しく起動したセッションでは、手動のモードで clone の中の Read・Write・Read が確認なしで実行された（2026-11-07、Claude Code 2.1.319）。
 - deny は、追加した時点で実行中だったセッションにもすぐ効いた。`.git/` の下への Write は「File is in a directory that is denied by your permission settings.」で拒否された（2026-11-07、Claude Code 2.1.319）。
 - allow は、追加した時点で実行中だったセッションでは効いていなかったとみられる。そのセッションでは、手動のモードで clone の Read に確認が出た（2026-11-07、Claude Code 2.1.319。推測を含む。下の「限界」を参照）。
-- worktree（`.herdr/worktrees/<branch>/`）で新しいセッションを起動したとき、信頼のダイアログは出ず、プロジェクトの allow ルールがそのまま使われた。`~/.claude.json` で信頼済みになっていたのは本体の checkout だけだった（2026-11-07、Claude Code 2.1.319）。
+- herdr の worktree で新しいセッションを起動したとき、信頼のダイアログは出ず、プロジェクトの allow ルールがそのまま使われた。信頼済みになっていたのは本体の checkout だけだった（2026-11-07、Claude Code 2.1.319）。
 
 ## 条件
 
