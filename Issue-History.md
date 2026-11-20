@@ -28,6 +28,7 @@
 - [[Issue #82: 進め方の学びの追記先と、移った学びの扱い|Issue-82-Lesson-Destination]]
 - [[Issue #85: ローカルの保護対象承認の廃止と、PR の merge への一本化|Issue-85-Policy-Guard-Removal]]
 - [[Issue #88: 後で行う作業を挙げる前の確かめ方（見送り）|Issue-88-Later-Work-Check]]
+- [[Issue #77: 割り当てた Writer の worktree を runner で確かめる|Issue-77-Assigned-Worktree-Check]]
 
 ## 記録の時点
 
