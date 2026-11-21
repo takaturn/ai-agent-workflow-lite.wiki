@@ -1,8 +1,8 @@
 # Issue #10: review-depth-router 採点一致の記録
 
-## 結論・現在の値（2026-11-14）
+## 結論・現在の値（2026-11-21）
 
-- 集計に入れた17件で、最終のモード（FULL）は全件一致した。ただし全件がエージェントの規則の変更で `MANDATED_REVIEW` が yes になる標本で、NORMAL / FOCUSED になる変更の一致はまだ測っていない。
+- 集計に入れた18件で、最終のモード（FULL）は全件一致した。ただし全件がエージェントの規則の変更で `MANDATED_REVIEW` が yes になる標本で、NORMAL / FOCUSED になる変更の一致はまだ測っていない。
 - Issue #10 の目標例（実変更20件、複数の評価者、モード一致率90%以上、既知の強制条件の見逃し0件）は検証していない。
 - ゲートの食い違いは、ほぼすべて Reviewer が厳しい側だった。Root が見落としたゲートは SECRETS・SECURITY_GATE・AUTONOMOUS_EFFECT・EXECUTION・DESTRUCTIVE に集中した。
 
@@ -10,7 +10,7 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | v1.2 | 5 | 5/5 | 5/5 | 0件 | 27/35 | 13/25 |
 | v1.3（表の前半8件） | 8 | 8/8 | 8/8 | 0件 | 39/56 | 26/40 |
-| v1.3（後半4件: #47・#45・#55・#85） | 4 | 4/4 | 4/4 | 0件 | 未集計 | 未集計 |
+| v1.3（後半5件: #47・#45・#55・#85・#93） | 5 | 5/5 | 5/5 | 0件 | 未集計 | 未集計 |
 
 ## 条件
 
@@ -45,13 +45,14 @@
 | 11-07 | `8c0c104..fb136d4`（#52） | v1.3 | 1/2/1/1/2 SECRETS, AUTONOMOUS_EFFECT, MANDATED | 採点なし | 外す | 依頼文で採点を求めなかった |
 | 11-07 | `03aeeb9..8ba8434`（#55） | v1.3 | 1/2/0/1/1 EXECUTION, AUTONOMOUS_EFFECT, MANDATED | Codex gpt-6.1-sol: 2/2/2/2/2 + AUTH, SECRETS, DESTRUCTIVE | 入れる | 許可が clone の `.git/` を含む（後の git 操作の入力を変えられる）経路を Root が見落とした |
 | 11-14 | `0e174e9..0d51fce`（#85） | v1.3 | 2/2/2/1/2 AUTH, SECRETS, EXECUTION, SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED | 2/2/2/1/2 同じ + DESTRUCTIVE | 入れる | installer の既存 hook の上書きと、移行手順のファイル削除 |
+| 11-21 | `89ef656..3bc341b`（#93） | v1.3 | 2/2/1/1/2 EXECUTION, MANDATED | Sonnet 5.5: 1/2/1/2/0 EXECUTION, MANDATED（DESTRUCTIVE=unknown） | 入れる | Root は npx の推移的な依存による秘密の漏れを impact・recovery 2 とし、Reviewer は承認があるので 1・0 とした。Reviewer は scratchpad の後片付けの曖昧さを DESTRUCTIVE unknown とした |
 
 - Root の評価者は記載のないかぎり Claude Opus 5.5。MANDATED は `MANDATED_REVIEW`。
 - 初回の小実験（PR #31 の作業中、過去の merge 済み PR 5件）では、Reviewer は diff の変更行と rubric だけを根拠にし、テスト結果は見ていない。タスク文の上限（24KB）を超えた #28・#29 を #12・#26 に差し替えた。
 
 ## 限界
 
-- 集計の表は、記録の時点の掲載値をそのまま使った。#47 は元の記録に集計の可否の記載がなく、条件（起動前に固定、rubric による採点）を満たすので後半に入れた。後半4件のゲート・次元の単位の一致は集計していない。
+- 集計の表は、記録の時点の掲載値をそのまま使った。#47 は元の記録に集計の可否の記載がなく、条件（起動前に固定、rubric による採点）を満たすので後半に入れた。後半5件のゲート・次元の単位の一致は集計していない。
 - 運用コスト（トークン数・待ち時間）は測っていない。
 - 対象の差分が途中で広がった件（#30）、Reviewer がコマンドを実行できず保存した差分を読んだ件（#36）がある。
 
