@@ -1,15 +1,3 @@
----
-type: Issue Record
-description: 評価のケースを判断の時点の原文で作り、後の規模の見積もりを入れない変更と、その再評価の結果。
-tags: [orchestrate, Routing 6, behavior-evaluation, baseline, Explore]
-generated:
-  by: process:wiki-knowledge
-  at: 2026-11-21T01:21:49+09:00
-sources:
-  - resource: https://github.com/takaturn/ai-agent-workflow-lite/issues/76
-  - resource: https://github.com/takaturn/ai-agent-workflow-lite/pull/79
----
-
 # Issue #76: 評価のケースを判断の時点の原文で作る
 
 ## 結論・現在の値（2026-11-08）

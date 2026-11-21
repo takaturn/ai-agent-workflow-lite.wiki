@@ -29,6 +29,7 @@
 - [[Issue #85: ローカルの保護対象承認の廃止と、PR の merge への一本化|Issue-85-Policy-Guard-Removal]]
 - [[Issue #88: 後で行う作業を挙げる前の確かめ方（見送り）|Issue-88-Later-Work-Check]]
 - [[Issue #93: 日本語の文章を textlint で検査する Root 用の Skill|Issue-93-AI-Writing-Lint]]
+- [[Issue #89: Wiki のページに OKF の frontmatter を付ける試行（見送り）|Issue-89-OKF-Frontmatter-Trial]]
 
 ## 記録の時点
 

@@ -1,15 +1,3 @@
----
-type: Issue Record
-description: 役割別の子のモデルを standard で試した結果と、採用した構成の記録。
-tags: [orchestrate, models.json, claude-haiku-5-5, claude-sonnet-5-5, gpt-6.1-sol]
-generated:
-  by: process:wiki-knowledge
-  at: 2026-11-07T09:00:40+09:00
-sources:
-  - resource: https://github.com/takaturn/ai-agent-workflow-lite/issues/43
-  - resource: https://github.com/takaturn/ai-agent-workflow-lite/pull/44
----
-
 # Issue #43: 役割別モデルの試験
 
 [Issue #43](https://github.com/takaturn/ai-agent-workflow-lite/issues/43) で、子エージェントのモデルと effort を役割ごとに選べるようにし、新しい構成を試した結果をまとめる。実装は [PR #44](https://github.com/takaturn/ai-agent-workflow-lite/pull/44)。値はすべて 2026-11-07 時点の最新のもの。
