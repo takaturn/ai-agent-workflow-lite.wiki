@@ -1,3 +1,12 @@
+---
+type: Troubleshooting
+description: 起動・回収・許可・検索・評価・Git で起きた問題と、確かめた原因・結果の一覧。
+tags: [run-agent.sh, dontAsk, ctx, RTK, squash]
+generated:
+  by: process:wiki-knowledge
+  at: 2026-11-21T01:21:49+09:00
+---
+
 # トラブルと原因
 
 ## 結論・記録時点の知見
