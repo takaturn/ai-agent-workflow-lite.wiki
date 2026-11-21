@@ -2,7 +2,7 @@
 
 ## 結論・現在の値（2026-11-21）
 
-- PR #96（head `fe76ff6`、merge 前）で、`ai-writing-lint` の Skill と `.agents/config/textlintrc.json` を足した。
+- PR #96（2026-11-21 merge、`bc3bb41`）で、`ai-writing-lint` の Skill と `.agents/config/textlintrc.json` を足した。
 - 同じ PR で、`AGENTS.md` に1行を足した。
 - 使う版は次の3つで、実行は npx にした。依存はリポジトリに足していない。
   - textlint 15.8.0
@@ -50,5 +50,6 @@
 
 ## 経緯
 
+- PR の Codex の自動レビューの指摘4件（P2）を `6828320` で直した。commit message の検査の順、追跡していないファイルのコメント、作業ディレクトリの作り方、パスの引用符の4件。
 - 作業中に main が進み（PR #92）、push の前に rebase した。rebase の後も既存のテストはすべて通った。
 - Routing 6 の評価は行わなかった。Skill が新しい権限を足さず、`orchestrate` の Routing 6 の領域の意味を変えないため。
