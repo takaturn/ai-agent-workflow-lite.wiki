@@ -31,6 +31,7 @@
 - [[Issue #93: 日本語の文章を textlint で検査する Root 用の Skill|Issue-93-AI-Writing-Lint]]
 - [[Issue #89: Wiki のページに OKF の frontmatter を付ける試行（見送り）|Issue-89-OKF-Frontmatter-Trial]]
 - [[Issue #95: 評価の試行を eval-run.py から起動する|Issue-95-Eval-Run]]
+- [[Issue #99: 解決策や選択肢に、確かめた根拠を添える|Issue-99-Evidence-for-Proposals]]
 
 ## 記録の時点
 
