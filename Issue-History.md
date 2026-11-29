@@ -29,6 +29,7 @@
 - [[Issue #85: ローカルの保護対象承認の廃止と、PR の merge への一本化|Issue-85-Policy-Guard-Removal]]
 - [[Issue #88: 後で行う作業を挙げる前の確かめ方（見送り）|Issue-88-Later-Work-Check]]
 - [[Issue #93: 日本語の文章を textlint で検査する Root 用の Skill|Issue-93-AI-Writing-Lint]]
+- [[Issue #106: Issue・PR の本文を公開の経路で textlint にかける|Issue-106-Lint-Gate]]
 - [[Issue #89: Wiki のページに OKF の frontmatter を付ける試行（見送り）|Issue-89-OKF-Frontmatter-Trial]]
 - [[Issue #95: 評価の試行を eval-run.py から起動する|Issue-95-Eval-Run]]
 - [[Issue #99: 解決策や選択肢に、確かめた根拠を添える|Issue-99-Evidence-for-Proposals]]
