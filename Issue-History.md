@@ -34,6 +34,7 @@
 - [[Issue #95: 評価の試行を eval-run.py から起動する|Issue-95-Eval-Run]]
 - [[Issue #97: 使われていない publisher のプロトタイプと完了済みの移行手順の削除|Issue-97-Unused-Prototype-Removal]]
 - [[Issue #99: 解決策や選択肢に、確かめた根拠を添える|Issue-99-Evidence-for-Proposals]]
+- [[Issue #101: ruff の規則を明示し、最新の版を CI で検査する|Issue-101-Ruff]]
 
 ## 記録の時点
 
