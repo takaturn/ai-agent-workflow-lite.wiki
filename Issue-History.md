@@ -35,6 +35,8 @@
 - [[Issue #97: 使われていない publisher のプロトタイプと完了済みの移行手順の削除|Issue-97-Unused-Prototype-Removal]]
 - [[Issue #99: 解決策や選択肢に、確かめた根拠を添える|Issue-99-Evidence-for-Proposals]]
 - [[Issue #101: ruff の規則を明示し、最新の版を CI で検査する|Issue-101-Ruff]]
+- [[Issue #109: テストの実行で mise 設定の写しがリポジトリに作られないようにする|Issue-109-Mise-Shim-State]]
+- [[Issue #120: publication-check.py --help でエラーではなく使い方を出す|Issue-120-Publication-Check-Help]]
 
 ## 記録の時点
 
