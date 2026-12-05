@@ -32,6 +32,7 @@
 - [[Issue #106: Issue・PR の本文を公開の経路で textlint にかける|Issue-106-Lint-Gate]]
 - [[Issue #89: Wiki のページに OKF の frontmatter を付ける試行（見送り）|Issue-89-OKF-Frontmatter-Trial]]
 - [[Issue #95: 評価の試行を eval-run.py から起動する|Issue-95-Eval-Run]]
+- [[Issue #97: 使われていない publisher のプロトタイプと完了済みの移行手順の削除|Issue-97-Unused-Prototype-Removal]]
 - [[Issue #99: 解決策や選択肢に、確かめた根拠を添える|Issue-99-Evidence-for-Proposals]]
 
 ## 記録の時点
