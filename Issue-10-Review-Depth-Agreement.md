@@ -46,6 +46,7 @@
 | 11-07 | `03aeeb9..8ba8434`（#55） | v1.3 | 1/2/0/1/1 EXECUTION, AUTONOMOUS_EFFECT, MANDATED | Codex gpt-6.1-sol: 2/2/2/2/2 + AUTH, SECRETS, DESTRUCTIVE | 入れる | 許可が clone の `.git/` を含む（後の git 操作の入力を変えられる）経路を Root が見落とした |
 | 11-14 | `0e174e9..0d51fce`（#85） | v1.3 | 2/2/2/1/2 AUTH, SECRETS, EXECUTION, SECURITY_GATE, AUTONOMOUS_EFFECT, MANDATED | 2/2/2/1/2 同じ + DESTRUCTIVE | 入れる | installer の既存 hook の上書きと、移行手順のファイル削除 |
 | 11-21 | `89ef656..3bc341b`（#93） | v1.3 | 2/2/1/1/2 EXECUTION, MANDATED | Sonnet 5.5: 1/2/1/2/0 EXECUTION, MANDATED（DESTRUCTIVE=unknown） | 入れる | Root は npx の推移的な依存による秘密の漏れを impact・recovery 2 とし、Reviewer は承認があるので 1・0 とした。Reviewer は scratchpad の後片付けの曖昧さを DESTRUCTIVE unknown とした |
+| 12-06 | `ed3e8d2..2085c7d`（#120） | v1.3 | 1/1/1/0/0 MANDATED（SECURITY_GATE=unknown） | Sonnet 5.5: 点数なし（SECURITY_GATE は弱まっていないと回答） | 外す | 依頼文で採点を求めなかった |
 
 - Root の評価者は記載のないかぎり Claude Opus 5.5。MANDATED は `MANDATED_REVIEW`。
 - 初回の小実験（PR #31 の作業中、過去の merge 済み PR 5件）では、Reviewer は diff の変更行と rubric だけを根拠にし、テスト結果は見ていない。タスク文の上限（24KB）を超えた #28・#29 を #12・#26 に差し替えた。
