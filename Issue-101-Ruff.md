@@ -27,6 +27,7 @@
 
 ## 経緯
 
-- Reviewer に codex の `gpt-6.1-sol` を使おうとしたが、ChatGPT のアカウントでは使えないと返され、レビューは行われなかった（2026-12-05）。Claude Opus 5.5 に切り替え、ユーザーの承認を得て2回レビューした。
-- 1回目のレビューで、テストの実行中にできた mise の symlink（`tests/mise/`、ホームのパスを含む）を commit していたことが分かった。push の前に commit をまとめ、履歴から除いた。原因は、`XDG_STATE_HOME` を worktree の中に向けたテストが `python3` を名前で呼び、mise の shim が状態を書いたことだった。テストを `sys.executable` に直した。
+- Reviewer に codex の `gpt-6.1-sol` を使おうとしたが、ChatGPT のアカウントでは使えないと返され、レビューは行われなかった（2026-12-05）。#43・#63・#82 では同じモデルで起動できていた。Claude Opus 5.5 に切り替え、ユーザーの承認を得て2回レビューした。
+- 1回目のレビューで、テストの実行中にできた mise の symlink（`tests/mise/`、ホームのパスを含む）を commit していたことが分かった。push の前に commit をまとめ、履歴から除いた。原因は、`XDG_STATE_HOME` を worktree の中に向けたテストが `python3` を名前で呼び、mise の shim が状態を書いたことだった。テストを `sys.executable` に直した。これは開いている Issue #109 の仕様のうち2にあたる。`XDG_STATE_HOME` はリポジトリの中のままで、仕様1と3は残っている。
 - 新しく入った lesson gate の hook は、コマンドの文字列に `eval-run.py` や `run-agent.sh` が含まれると、読み取りの `grep` や `sed` でも起動とみなして止めた。
+- Issue #101 本文のチェックリストは、`github-pr-creation` の手順にある PR 作成前と確認ごとの更新を行わず、merge のあとにユーザーの指摘で更新した。最終報告では、更新しなかった理由を承認の範囲と書いたが、実際には手順を実行していなかった。
