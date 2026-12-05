@@ -2,7 +2,7 @@
 
 ## 結論・現在の値（2026-12-05）
 
-- `ruff.toml` を置き、`select` に ruff 0.17.6 の既定の規則を規則コードで並べた。`EXE001` と `C408` は外した（PR #110、head `9de5fa4`、merge はまだ）。
+- `ruff.toml` を置き、`select` に ruff 0.17.6 の既定の規則を規則コードで並べた。`EXE001` と `C408` は外した（PR #110、2026-12-05 に merge、merge commit `2528411`）。
 - 対応する最も古い Python は 3.9 にした。macOS の system Python（Xcode Command Line Tools）に合わせた。
 - 指摘はリポジトリ全体で0件になった。もとは216件で、main から入った新しいコードの17件も含めて直した。
 - `pre-push-gitleaks.py` は `per-file-ignores` で除外し、変えていない。導入済みの hook の写しは一致したままである。
