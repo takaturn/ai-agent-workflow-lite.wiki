@@ -14,7 +14,7 @@
 - [[モデル選択と委譲費用の実測|Model-and-Cost-Findings]] — standard の試験、料金換算の条件、小規模 FIX の実費用 — Luna、Haiku、Sonnet、Sol
 - [[レビューの採点と指摘対応の検証|Review-Validation]] — rubric 別の一致とクロス CLI の限定試験 — review-depth-router、FIX/SKIP/STOP
 - [[振る舞い評価で分かったこと|Behavior-Evaluation-Findings]] — Issue 別の比較結果、再現しなかったケース、誘導の影響 — baseline、Explore、RTK
-- [[テスト・CI・拒否処理の検証|Tests-and-CI-Findings]] — CI の所要時間、変異の検出、同値の変異 — publication-check、step-times
+- [[テスト・CI・拒否処理の検証|Tests-and-CI-Findings]] — CI の所要時間とジョブ単位の見直しの目安、変異の検出、同値の変異 — publication-check、step-times
 - [[Wiki検索と履歴監査の検証|Search-and-Audit-Findings]] — 検索の試験、履歴の索引、監査が unknown になった理由 — ctx
 - [[ユーザーの不満と喜びの見直しの記録|User-Feedback-Review]] — 7日ごとの回の数値、候補ごとの発生と分類、次の回に確かめること — user-feedback-review、feedback-observe.py
 - [Issue-122-Unslop](Issue-122-Unslop): 報告専用の Skill unslop の取り込み、試作で見つけた重複とずれ — slop、code-simplification
