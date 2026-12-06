@@ -36,6 +36,7 @@
 - [[Issue #99: 解決策や選択肢に、確かめた根拠を添える|Issue-99-Evidence-for-Proposals]]
 - [[Issue #101: ruff の規則を明示し、最新の版を CI で検査する|Issue-101-Ruff]]
 - [[Issue #109: テストの実行で mise 設定の写しがリポジトリに作られないようにする|Issue-109-Mise-Shim-State]]
+- [[Issue #115: 過去の行動の理由を、操作の記録と手順の箇所で答える|Issue-115-Past-Action-Reasons]]
 - [[Issue #120: publication-check.py --help でエラーではなく使い方を出す|Issue-120-Publication-Check-Help]]
 
 ## 記録の時点
