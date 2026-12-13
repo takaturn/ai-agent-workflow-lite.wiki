@@ -17,6 +17,7 @@
 - [[テスト・CI・拒否処理の検証|Tests-and-CI-Findings]] — CI の所要時間とジョブ単位の見直しの目安、変異の検出、同値の変異 — publication-check、step-times
 - [[Wiki検索と履歴監査の検証|Search-and-Audit-Findings]] — 検索の試験、履歴の索引、監査が unknown になった理由 — ctx
 - [[ユーザーの不満と喜びの見直しの記録|User-Feedback-Review]] — 7日ごとの回の数値、候補ごとの発生と分類、次の回に確かめること — user-feedback-review、feedback-observe.py
+- [Issue-105-Textlint-Lockfile](Issue-105-Textlint-Lockfile): textlint の依存をロックファイルで固定し npm ci で入れる判断、保護対象と事前承認の範囲 — lintgate、install-failed
 - [Issue-122-Unslop](Issue-122-Unslop): 報告専用の Skill unslop の取り込み、試作で見つけた重複とずれ — slop、code-simplification
 - [Issue-111-Feedback-Review](Issue-111-Feedback-Review): 不満と喜びの見直しの仕組みの設計判断と、Codex の指摘で見送った限界
 
